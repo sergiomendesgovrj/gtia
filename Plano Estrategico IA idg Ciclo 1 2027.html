@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de IA do idg · Ciclo 1</title>
+<meta name="claude:search" content="Plano estratégico de implantação de inteligência artificial do idg para o primeiro semestre de 2027 (Ciclo 1), com replanejamento a cada seis meses e primeira revisão em junho de 2027. Formato de apresentação com contexto, diagnóstico, missão e visão, mapa estratégico com seis eixos, indicadores e metas para março e junho, iniciativas detalhadas, roteiro mensal, banco de iniciativas para os próximos ciclos, execução em ciclos mensais e medição de ganhos. Visual escuro e colorido nas cores do idg; anexos com propostas do GT, norma de IA e contribuições do comitê.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plano estratégico institucional, confiante, de apresentação.
+   IDEA: o "book" de planejamento estratégico (como GDF e ALMG), na identidade do idg.
+   PICTURE: mosaico geométrico nas cores dos valores do idg + faixas coloridas da capa do relatório.
+   COLOUR/TYPE: fundo tinta-ameixa profundo, seis cores de eixo (as dos valores do idg); Zilla Slab + Figtree.
+   LAYOUT: seções em faixas largas, mapa estratégico em blocos, eixos com metas e iniciativas em "+". */
+:root{color-scheme:dark;--bg:#15131c;--bg2:#1c1925;--card:#231f2f;--ink:#f3f1ec;--mute:#b6b0c2;--line:#363147;--on:#15131c;--c1:#19c3e6;--c2:#ffd23f;--c3:#ff3d9a;--c4:#3ee07a;--c5:#ff5e57;--c6:#8f7dff}
+:root[data-theme=light]{color-scheme:light;--bg:#e9e7e2;--bg2:#dfdcd5;--card:#f5f3ef;--ink:#1a1722;--mute:#5b5666;--line:#cdc8be}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.06;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:clamp(21px,2.2vw,26px)}
+p{margin:0 0 1em;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--bg2)}
+.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}th{font-weight:700;font-size:13px;color:var(--mute)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>window.addEventListener('error',e=>{if(e&&e.message&&/ResizeObserver/.test(e.message)){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.presbtn{flex:none;font:700 14px Figtree,sans-serif;padding:9px 14px;border-radius:999px;border:0;background:var(--c2);color:var(--on);min-height:40px;cursor:pointer}
+.presbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+body.present{overflow:hidden}
+body.present .top{display:none}
+.slide-off,.part-off{display:none!important}
+.slide-on .trendh{font-size:clamp(30px,4.2vw,46px);margin:0 0 .6em!important}
+@media(min-width:800px){.slide-on .trend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.slide-on{position:fixed!important;inset:0;z-index:30;overflow:auto;padding-bottom:70px!important;border:0!important}
+.slide-on:not(.alt):not(.hero){background:var(--bg)}
+.slide-on:not(.hero){display:flex!important;flex-direction:column;justify-content:safe center}
+.slide-on.hero{min-height:100vh}
+#pbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;height:58px;align-items:center;gap:10px;padding:0 max(3vw,12px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+body.present #pbar{display:flex}
+#pbar button{font:700 15px Figtree,sans-serif;min-width:44px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 14px}
+#pbar button:hover,#pbar button:focus-visible{outline:2px solid var(--c2)}
+#pbar .ttl{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbar .cnt{font-weight:800;font-size:14px;white-space:nowrap}
+#pprog{display:none;position:fixed;top:0;left:0;height:5px;z-index:41;background:linear-gradient(90deg,var(--c3),var(--c5),var(--c2),var(--c4),var(--c1),var(--c6));transition:width .3s}
+body.present #pprog{display:block}
+@media(max-width:560px){#pbar .ttl{display:none}#pbar{justify-content:space-between}}
+</style>
+<style>
+.cscore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:22px 0 30px}
+.cscore div{background:var(--bg2);padding:18px 20px}
+.cscore b{display:block;font-family:"Zilla Slab",serif;font-size:40px;line-height:1}
+.cscore span{font-size:14px;color:var(--mute)}
+.ccard{background:var(--card);border-left:8px solid var(--c);padding:clamp(18px,2.5vw,28px);margin-bottom:22px}
+.ccard header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.ccard .who{font-family:"Zilla Slab",serif;font-size:26px;font-weight:700}
+.ccard .src{font-size:13.5px;color:var(--mute)}
+.ccard .gist{color:var(--mute);margin-bottom:14px}
+.citem{display:grid;grid-template-columns:112px minmax(0,1fr);gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:start;margin-top:2px;color:var(--on)}
+.citem .badge.full{background:var(--c4);color:var(--on)}.citem .badge.part{background:var(--c2);color:var(--on)}
+@media(max-width:700px){.top .brand .bt,.top .in .cbtn{display:none!important}.top .brand{flex:none}}
+.citem p{margin:0 0 6px}
+.citem .note{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{font-size:13.5px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--ink);min-height:34px;display:inline-flex;align-items:center;gap:6px}
+.links a::before{content:"→";color:var(--c)}
+.links a:hover,.links a:focus-visible{background:color-mix(in srgb,var(--c) 25%,transparent);outline:none}
+#backC{position:fixed;right:max(3vw,14px);bottom:22px;z-index:35;font:700 14px Figtree,sans-serif;padding:12px 18px;border-radius:999px;border:0;background:var(--c4);color:var(--on);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);min-height:44px}
+#backC:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+details.ini.hl{animation:hl 2.4s ease-out}
+.citem.flash{animation:hl 2.4s ease-out}
+@keyframes hl{0%{background:color-mix(in srgb,var(--c) 35%,transparent)}100%{background:transparent}}
+body.present #backC{display:none}
+@media(max-width:600px){.cscore{grid-template-columns:1fr}.citem{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{font-family:"Zilla Slab",serif;font-weight:700;font-size:20px;white-space:nowrap;text-decoration:none}
+.brand b{font-family:Figtree,sans-serif;font-weight:800;letter-spacing:-.02em}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a,.annexbtn{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:9px 12px;border-radius:999px;color:var(--mute);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--card);outline:none}
+.annexbtn{border:1px solid var(--line);color:var(--ink)}
+.annexbtn:hover,.annexbtn:focus-visible{background:var(--card);outline:2px solid var(--c2)}
+.stripes{display:grid;gap:4px}.stripes i{display:block;height:6px;border-radius:2px}
+@media(max-width:700px){.nav{display:none}.top .in{justify-content:space-between}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#inicio"><b>idg</b><span class="bt"> · Plano de IA · Ciclo 1 2027</span></a>
+  <nav class="nav" aria-label="Seções do plano">
+    <a href="#contexto">Contexto</a><a href="#diagnostico">Diagnóstico</a><a href="#identidade">Identidade</a><a href="#mapa">Mapa estratégico</a><a href="#eixos">Eixos e metas</a><a href="#ciclos">Ciclos</a><a href="#roteiro">Roteiro</a><a href="#execucao">Execução</a><a href="#medicao">Medição</a><a href="#largada">Primeiros 90 dias</a>
+  </nav>
+  <button class="presbtn" id="presGo" type="button" title="Modo apresentação (setas para navegar, Esc para sair)">▶&#xFE0E; Apresentar</button>
+  <a class="annexbtn cbtn" href="#anexo-contrib">Contribuições</a>
+  <a class="annexbtn" href="#anexo-propostas">Anexos</a>
+</div></header>
+
+<main id="plano">
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(86vh,780px);display:grid;align-items:end;background:var(--bg)}
+.hero svg.mosaic{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 36%,color-mix(in srgb,var(--bg) 35%,transparent) 62%,transparent 100%)}
+.hero .in{position:relative;padding:clamp(48px,8vw,120px) max(5vw,16px) clamp(36px,5vw,72px);max-width:1340px;width:100%;margin:0 auto}
+.hero .kicker{font-weight:700;font-size:15px;color:var(--c2);margin-bottom:14px}
+.hero h1{max-width:13ch}
+.hero .lede{max-width:46ch}
+.hero .stripes{width:150px;margin:26px 0 30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px}
+.facts div{font-size:14px;color:var(--mute)}.facts b{display:block;font-family:"Zilla Slab",serif;font-size:34px;line-height:1;color:var(--ink)}
+@media(max-width:760px){.hero .veil{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 40%,transparent) 0%,var(--bg) 55%)}.hero{min-height:auto}.hero .in{padding-top:220px}}
+</style>
+<section class="hero" id="inicio">
+  <svg class="mosaic" id="mosaic" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="veil"></div>
+  <div class="in">
+    <div class="kicker">Instituto de Desenvolvimento e Gestão · Ciclo 1: janeiro a junho de 2027 · proposta para o GT de IA</div>
+    <h1>Plano Estratégico de Inteligência Artificial</h1>
+    <p class="lede">Mais tempo para a cultura. IA segura, medida e a serviço da missão do idg, da área-meio ao encontro com o público.</p>
+    <div class="stripes" aria-hidden="true"><i style="background:var(--c3)"></i><i style="background:var(--c5)"></i><i style="background:var(--c2)"></i><i style="background:var(--c4)"></i><i style="background:var(--c1)"></i><i style="background:var(--c6)"></i></div>
+    <div class="facts">
+      <div><b>6</b>eixos estratégicos</div>
+      <div><b>6</b>objetivos</div>
+      <div><b id="nInd">8</b>indicadores estratégicos</div>
+      <div><b id="nIni">34</b>iniciativas</div>
+      <div><b>6</b>meses no Ciclo 1</div>
+      <div><b>jun/27</b>1ª revisão e replanejamento</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:start}
+.letter blockquote{margin:0;font-family:"Zilla Slab",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.2;border-left:6px solid var(--c2);padding-left:22px}
+@media(max-width:820px){.letter{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="apresentacao"><div class="wrap letter">
+  <blockquote>A inteligência artificial já está nas mesas do idg. O plano decide se ela vai trabalhar a favor da missão, com regra, método e resultado medido.</blockquote>
+  <div>
+    <h2>Apresentação</h2>
+    <p>Colaboradores do idg já usam IA no dia a dia. A área de orçamento monta painéis dinâmicos, Pessoas &amp; Cultura gera o organograma em HTML em vez de PowerPoint e Processos acelera a prestação de contas. A norma interna foi publicada em setembro de 2026 e as ferramentas corporativas homologadas são Gemini e Claude.</p>
+    <p>Falta transformar iniciativas isoladas em estratégia: objetivos claros, metas por ano, iniciativas com dono e prazo, regras que permitam trabalhar com os documentos reais e uma forma de comprovar o ganho. Este plano detalha o primeiro semestre de 2027 (Ciclo 1). Como a IA muda depressa, o plano é avaliado e replanejado a cada seis meses, e a primeira revisão acontece em junho de 2027. Ele se inspira na estrutura de planejamentos estratégicos públicos (ALMG 2030, PEDF 2019–2060) e nas práticas de organizações que já usam IA em escala.</p>
+    <p class="small mute">Documento de trabalho elaborado com apoio de IA para discussão no GT de Governança para uso de IA. Metas marcadas como "a calibrar" serão fixadas com as linhas de base medidas até março de 2027.</p>
+  </div>
+</div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:28px 0 34px}
+.nums div{background:var(--bg);padding:22px 20px}
+.nums b{display:block;font-family:"Zilla Slab",serif;font-size:clamp(32px,3.6vw,46px);line-height:1}
+.nums span{font-size:14px;color:var(--mute)}
+.trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.trend article{background:var(--card);padding:20px 20px 18px;border-top:5px solid var(--c);display:flex;flex-direction:column}
+.trend b{font-family:"Zilla Slab",serif;font-size:40px;line-height:1;color:var(--c);display:block;margin-bottom:8px}
+.trend p{font-size:15px;margin:0 0 12px;flex:1}
+.trend a{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="contexto"><div class="wrap">
+  <h2 data-part="1">O idg cresceu, e a área-meio sustenta esse crescimento</h2>
+  <p class="lede" data-part="1">Em 2025 o idg geriu cinco museus, o CULTSP PRO e o Fundo da Mata Atlântica, com dois novos museus em desenvolvimento. Cada contrato tem metas, relatórios e prestação de contas. Cada patrocinador pede dados. A IA é a forma de crescer sem que a estrutura administrativa cresça na mesma proporção.</p>
+  <div class="nums" data-part="1">
+    <div><b>489</b><span>colaboradores em 2025, 16% a mais que em 2024</span></div>
+    <div><b>1,9 mi</b><span>visitantes nos equipamentos em 2025, 68,9% gratuitos</span></div>
+    <div><b>52</b><span>marcas parceiras, recorde histórico</span></div>
+    <div><b>80–100%</b><span>cumprimento das metas pactuadas por equipamento</span></div>
+    <div><b>R$ 172 mi</b><span>orçamento do CULTSP PRO até 2029</span></div>
+    <div><b>R$ 170 mi</b><span>investidos pelo Fundo da Mata Atlântica em mais de 40 projetos</span></div>
+    <div><b>247</b><span>novos empregos diretos em 2025</span></div>
+    <div><b>4 estados</b><span>RJ, PE, SP e PA, com projetos em desenvolvimento no RJ e no RS</span></div>
+  </div>
+  <p class="small mute" data-part="1" style="margin-top:-20px">Fonte: Relatório de Gestão 2025 do idg.</p>
+
+  <h3 data-part="2" class="trendh" style="margin-top:40px">Tendências que orientam o plano</h3>
+  <div class="trend" data-part="2">
+    <article style="--c:var(--c1)"><b>~9 em 10</b><p>organizações pesquisadas pela McKinsey usam IA regularmente em pelo menos uma função, mas o desafio agora é escalar e transformar uso em resultado.</p><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey, The state of AI 2026</a></article>
+    <article style="--c:var(--c5)"><b>78%</b><p>de quem usa IA no trabalho leva ferramentas próprias, e só 39% recebeu treinamento da empresa. Sem oferta oficial, o uso vai para contas pessoais.</p><a href="https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/">Microsoft e LinkedIn, Work Trend Index 2024</a></article>
+    <article style="--c:var(--c2)"><b>~25%</b><p>mais rápido em tarefas ao alcance da IA, segundo experimento com 758 consultores da BCG. Fora desse alcance, a IA piorou o acerto. Por isso medimos caso a caso e mantemos revisão humana.</p><a href="https://papers.ssrn.com/abstract=4573321">Dell'Acqua et al., Harvard / BCG</a></article>
+    <article style="--c:var(--c4)"><b>+34%</b><p>de produtividade entre os profissionais menos experientes num estudo com 5.172 atendentes (+14% na média). Assistentes compartilhados espalham a boa prática da casa.</p><a href="https://www.nber.org/papers/w31161">Brynjolfsson, Li e Raymond, QJE 2025</a></article>
+    <article style="--c:var(--c3)"><b>Museus</b><p>O Metropolitan Museum testou com o Google o uso do Gemini para traduzir textos de parede em vários idiomas e tons, com retorno positivo de grupos multilíngues.</p><a href="https://artsandculture.google.com/story/FgXBv1J5yFLKYQ">Google Arts &amp; Culture e The Met</a></article>
+    <article style="--c:var(--c6)"><b>42001</b><p>A ISO/IEC 42001:2023 é o primeiro padrão internacional de sistema de gestão de IA. O Marco Legal da IA (PL 2.338/2023) segue em tramitação na Câmara.</p><a href="https://www.iso.org/standard/81230.html">ISO</a> <a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/157233">· Senado</a></article>
+  </div>
+</div></section>
+
+<style>
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.swot div{padding:22px 24px;background:var(--card);border-left:8px solid var(--c)}
+.swot h3{font-size:22px;color:var(--c)}
+.swot ul{margin:0;padding-left:1.1em}.swot li{margin-bottom:7px}
+@media(max-width:760px){.swot{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="diagnostico"><div class="wrap">
+  <h2>Diagnóstico: a base existe, falta regra que funcione e medição</h2>
+  <p class="lede">O ponto de partida reúne o que já foi construído (norma, ferramentas, casos de sucesso) com o que trava a escala.</p>
+  <div class="swot">
+    <div style="--c:var(--c4)"><h3>Forças</h3><ul>
+      <li>Norma interna de IA publicada em 17/09/2026 (IDG-TIC-002-NOR-A1)</li>
+      <li>Gemini e Claude homologados como ferramentas corporativas</li>
+      <li>Casos-semente com ganho visível: painéis de orçamento, organograma em HTML, prestação de contas</li>
+      <li>Iris+, do Museu do Amanhã, apresentada em evento paralelo à 43ª Conferência Geral da UNESCO</li>
+      <li>Cultura de metas e indicadores nos contratos de gestão</li>
+      <li>GT multidisciplinar: TI, Compliance, Processos, áreas-fim</li>
+    </ul></div>
+    <div style="--c:var(--c5)"><h3>Fragilidades</h3><ul>
+      <li>O item 7.3 da norma veda documentos internos em qualquer ferramenta, inclusive nas homologadas</li>
+      <li>Ganhos não medidos: não há linha de base nem registro dos casos</li>
+      <li>Capacitação obrigatória (7.11) sem formato nem prazo</li>
+      <li>Uso informal de ferramentas não homologadas desconhecido</li>
+      <li>Informação institucional dispersa entre pastas e sistemas</li>
+    </ul></div>
+    <div style="--c:var(--c1)"><h3>Oportunidades</h3><ul>
+      <li>Os equipamentos repetem os mesmos processos: o que funciona em um replica em todos</li>
+      <li>Patrocinadores e contratantes pedem dados mensuráveis</li>
+      <li>Internacionalização em curso exige propostas e conteúdos em outros idiomas</li>
+      <li>CULTSP PRO pode levar formação em IA a profissionais da cultura</li>
+      <li>A transição do ERP (MXM → TOTVS Protheus) pode usar IA em dados, testes e manuais</li>
+    </ul></div>
+    <div style="--c:var(--c3)"><h3>Ameaças</h3><ul>
+      <li>Exposição de dados pessoais e confidenciais (LGPD)</li>
+      <li>Erro de IA em documento oficial ou relatório a contratante</li>
+      <li>Marco legal da IA em tramitação, com regras ainda incertas</li>
+      <li>Custo de licenças crescendo sem retorno comprovado</li>
+      <li>Receio das equipes quanto a substituição e vigilância</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.ident{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:40px}
+.ident div{padding:28px;background:var(--card)}
+.ident .lbl{font-weight:800;font-size:14px;color:var(--c2);margin-bottom:8px}
+.ident p{font-family:"Zilla Slab",serif;font-size:clamp(22px,2.3vw,28px);line-height:1.22;margin:0}
+.vals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.vals article{padding-top:16px}
+.vals .dot{width:46px;height:46px;border-radius:50%;background:var(--c);margin-bottom:14px}
+.vals h3{font-size:21px;margin-bottom:6px}
+.vals p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:900px){.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.ident{grid-template-columns:1fr}}
+</style>
+<section class="band" id="identidade"><div class="wrap">
+  <h2>Identidade do plano</h2>
+  <div class="ident">
+    <div><div class="lbl">Missão do programa</div><p>Usar a inteligência artificial com segurança e responsabilidade para que o idg dedique menos tempo à burocracia e mais tempo à cultura.</p></div>
+    <div><div class="lbl">Visão</div><p>Ser referência entre as organizações culturais brasileiras no uso responsável e produtivo de IA, na gestão e na experiência do público.</p></div>
+  </div>
+  <h3>Princípios: os valores do idg aplicados à IA</h3>
+  <div class="vals">
+    <article style="--c:var(--c4)"><div class="dot"></div><h3>Encantamento</h3><p>A IA serve à experiência e ao trabalho das pessoas. Ela não substitui a curadoria nem o olhar humano.</p></article>
+    <article style="--c:var(--c5)"><div class="dot"></div><h3>Respeito aos acordos</h3><p>LGPD, contratos, norma interna e transparência com quem é afetado pelo uso de IA.</p></article>
+    <article style="--c:var(--c2)"><div class="dot"></div><h3>Criativos na essência</h3><p>Experimentar com método: testar pequeno, medir, escalar o que funciona e parar o que não funciona.</p></article>
+    <article style="--c:var(--c3)"><div class="dot"></div><h3>Autenticamente diversos</h3><p>Vigiar vieses, garantir acessibilidade e incluir todas as equipes, de todos os equipamentos.</p></article>
+    <article style="--c:var(--c1)"><div class="dot"></div><h3>Compromisso com excelência</h3><p>Todo conteúdo gerado por IA tem revisão humana e dono. Todo caso de uso tem resultado medido.</p></article>
+  </div>
+</div></section>
+
+<style>
+.map{display:grid;gap:12px}
+.map .row{display:grid;gap:12px}
+.map .mv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.map .mv div{padding:14px 18px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.map .mv b{color:var(--c2);margin-right:6px}
+.map .lab{font-weight:800;font-size:13px;color:var(--mute);margin:10px 0 0}
+.map .res{grid-template-columns:repeat(4,minmax(0,1fr))}
+.map .res div{padding:16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c2) 22%,var(--card)),var(--card));border:1px solid var(--line)}
+.map .res b{display:block;font-family:"Zilla Slab",serif;font-size:19px;margin-bottom:4px}
+.map .res span{font-size:14px;color:var(--mute)}
+.map .eix{grid-template-columns:repeat(3,minmax(0,1fr))}
+.map .eix a{display:block;text-decoration:none;padding:18px 18px 16px;background:var(--c);color:var(--on);min-height:150px;transition:transform .2s}
+.map .eix a:hover,.map .eix a:focus-visible{transform:translateY(-3px);outline:3px solid var(--ink)}
+.map .eix small{font-weight:800;font-size:13px}
+.map .eix b{display:block;font-family:"Zilla Slab",serif;font-size:22px;line-height:1.1;margin:4px 0 8px}
+.map .eix span{font-size:14.5px;line-height:1.4;display:block}
+.map .base{grid-template-columns:repeat(3,minmax(0,1fr))}
+.map .base div{padding:14px 18px;border:1px dashed var(--line);font-size:15px}
+.map .base b{display:block}
+@media(max-width:900px){.map .res{grid-template-columns:repeat(2,minmax(0,1fr))}.map .eix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.map .mv,.map .eix,.map .base,.map .res{grid-template-columns:1fr}.map .eix a{min-height:0}}
+</style>
+<style>
+.m3{gap:0}
+.m3 .mvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.m3 .mvx div{background:#3a2f93;color:#fff;border-radius:12px;padding:14px 20px;font-weight:500;font-size:16px;line-height:1.4}
+.m3 .mvx b{color:var(--c2);margin-right:8px;white-space:nowrap}
+.m3 .frame{background:#2e2a40;border-radius:12px;padding:0 10px 10px}
+:root[data-theme=light] .m3 .frame{background:#cfcbc2}
+.m3 .lvh{color:#fff;font-weight:800;font-size:13.5px;text-align:center;padding:8px 4px;letter-spacing:.03em}
+:root[data-theme=light] .m3 .lvh{color:var(--ink)}
+.m3 .fun{position:relative;height:38px;margin:8px 3% 8px;background:color-mix(in srgb,var(--mute) 45%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+.m3 .fun span{color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;text-align:center}
+:root[data-theme=light] .m3 .fun span{color:var(--ink)}
+.m3 .res,.m3 .base{margin:0}
+.m3 .res .flip,.m3 .res .fi{padding:0;background:none;border:0;min-width:0}
+.m3 .res .flip{perspective:1000px;cursor:pointer;border-radius:4px}
+.m3 .res .flip:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.m3 .res .fi{height:100%;transition:transform .2s ease-in}
+.m3 .res .flip.turning .fi{transform:rotateY(90deg)}
+.m3 .res .ff{height:100%;display:flex;flex-direction:column;padding:16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c2) 22%,var(--card)),var(--card));border:1px solid var(--line)}
+.m3 .res .flip:hover .ff{border-color:var(--c2)}
+.m3 .res .fb{display:none}
+.m3 .res .turn{margin-top:auto;padding-top:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
+#flipBg{position:fixed;inset:0;background:rgba(5,4,10,.6);z-index:58;opacity:0;transition:opacity .35s}
+#flipBg.on{opacity:1}
+#flipPop{position:fixed;z-index:59;background:#0b0a10;color:#fff;border:1px solid #2c2838;border-radius:12px;padding:28px 30px 22px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65);cursor:pointer;transform:perspective(1400px) rotateY(0);transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+#flipPop.pre{transform:perspective(1400px) rotateY(-90deg)}
+#flipPop .in{transition:opacity .2s .2s}#flipPop.pre .in{opacity:0}
+#flipPop .in>b{display:block;font-family:"Zilla Slab",serif;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 30px 12px 0;color:#fff}
+#flipPop p{font-size:clamp(15px,1.4vw,17px);line-height:1.5;margin:0 0 10px;max-width:none}
+#flipPop ul{margin:0 0 10px;padding-left:1.1em;font-size:clamp(15px,1.4vw,17px);line-height:1.5}#flipPop li{margin-bottom:6px}
+#flipPop .k{color:var(--c2);font-weight:700}
+#flipPop .turn{display:block;font-style:normal;font-size:13px;font-weight:700;color:#b6b0c2;margin-top:12px}
+#flipPop .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #3a3548;background:#1a1724;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#flipPop .x:focus-visible{outline:2px solid var(--c2)}
+
+.m3 .base div{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+@media(max-width:560px){.m3 .mvx{grid-template-columns:1fr}.m3 .fun span{font-size:10.5px}}
+</style>
+<section class="band alt" id="mapa"><div class="wrap">
+  <h2>Mapa estratégico</h2>
+  <div class="map m3">
+    <div class="mvx"><div><b>MISSÃO:</b>Menos tempo na burocracia, mais tempo para a cultura, com IA segura e responsável</div><div><b>VISÃO:</b>Referência entre as organizações culturais brasileiras no uso responsável e produtivo de IA</div></div>
+    <div class="frame"><div class="lvh">RESULTADOS PARA O IDG, CONTRATANTES, PATROCINADORES E PÚBLICO</div>
+      <div class="row res">
+        <div class="flip" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Tempo devolvido à missão: clique para ver a explicação"><div class="fi"><div class="ff"><b>Tempo devolvido à missão</b><span>Horas liberadas, medidas e validadas pelos gestores</span><em class="turn">↻ clique para ver mais</em></div><div class="fb"><b>Tempo devolvido à missão</b><p>A IA assume parte do trabalho repetitivo das áreas-meio, como rascunhos, conferências, painéis e atas. Cada caso mede o tempo antes e depois, com revisão humana, e o gestor valida.</p><p>As horas liberadas vão para análise, decisão e a missão cultural.</p><p class="k">Ciclo 1: 12 casos medidos e ~300 h/mês.</p><em class="turn">↻ voltar</em></div></div></div>
+        <div class="flip" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Prestação de contas ágil e confiável: clique para ver a explicação"><div class="fi"><div class="ff"><b>Prestação de contas ágil e confiável</b><span>Relatórios mais rápidos e sem pendências</span><em class="turn">↻ clique para ver mais</em></div><div class="fb"><b>Prestação de contas ágil e confiável</b><p>Relatórios a contratantes e patrocinadores montados mais rápido e conferidos contra o plano de trabalho e as metas pactuadas antes do envio.</p><p>Menos pendências e, com o tempo, mais informação de impacto para quem financia a cultura.</p><p class="k">Ciclo 1: piloto em um contrato, −10% no tempo.</p><em class="turn">↻ voltar</em></div></div></div>
+        <div class="flip" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Mais acessibilidade e encantamento: clique para ver a explicação"><div class="fi"><div class="ff"><b>Mais acessibilidade e encantamento</b><span>Ampliar o acesso do público à cultura com a ajuda da IA</span><em class="turn">↻ clique para ver mais</em></div><div class="fb"><b>Mais acessibilidade e encantamento</b><ul><li><b>Acessibilidade:</b> legendas, audiodescrição, linguagem simples</li><li><b>Idiomas:</b> textos de exposição para turistas e estrangeiros</li><li><b>Acervos:</b> catalogação e busca inteligente</li><li><b>Educativo:</b> roteiros por idade e escola</li></ul><p>Sempre com curadoria humana.</p><p class="k">Ciclo 1: Iris+, Ask Mona e escuta do público.</p><em class="turn">↻ voltar</em></div></div></div>
+        <div class="flip" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Aprendizado contínuo: clique para ver a explicação"><div class="fi"><div class="ff"><b>Aprendizado contínuo</b><span>Cada semestre decide o próximo com base em resultado real</span><em class="turn">↻ clique para ver mais</em></div><div class="fb"><b>Aprendizado contínuo</b><p>A IA muda rápido. A cada seis meses o Comitê mede os ganhos reais, observa o que mudou nas ferramentas e decide o próximo ciclo.</p><p>Assim o idg investe no que dá resultado e abandona o que não funciona.</p><p class="k">Primeira revisão: junho de 2027.</p><em class="turn">↻ voltar</em></div></div></div>
+      </div></div>
+    <div class="fun" aria-hidden="true"><span>EIXOS E OBJETIVOS ESTRATÉGICOS</span></div>
+    <div class="row eix" id="mapEix"></div>
+    <div class="fun" aria-hidden="true"></div>
+    <div class="frame"><div class="lvh">FUNDAMENTOS</div>
+      <div class="row base">
+        <div><b>Pessoas</b>Capacitação, multiplicadores e cultura de experimentação</div>
+        <div><b>Regras</b>Norma revisada, regra de uso verde, amarelo e vermelho, LGPD</div>
+        <div><b>Plataforma</b>Ferramentas corporativas, dados organizados, painel de ganhos</div>
+      </div></div>
+  </div>
+</div></section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;counter-reset:f}
+.phases article{position:relative;padding:22px 22px 24px 22px;background:var(--card);border-right:2px solid var(--bg)}
+.phases article::after{content:"";position:absolute;right:-16px;top:30px;border:14px solid transparent;border-left-color:var(--card);z-index:2}
+.phases article:last-child::after{display:none}
+.phases .yr{font-family:"Zilla Slab",serif;font-size:44px;line-height:1;color:var(--c)}
+.phases h3{font-size:22px;margin:8px 0}
+.phases p{font-size:15px;margin:0;color:var(--mute)}
+.phases .bar{height:6px;background:var(--c);margin:-22px -22px 16px}
+.phases .yr{font-size:36px}
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.rev div{background:var(--bg2);padding:20px 22px}
+.rev h3{font-size:20px}
+.rev ul{margin:0;padding-left:1.1em;font-size:15px}.rev li{margin-bottom:6px}
+@media(max-width:860px){.rev{grid-template-columns:1fr}}
+@media(max-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.phases article::after{display:none}}
+@media(max-width:520px){.phases{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ciclos"><div class="wrap">
+  <h2>Um plano que se renova a cada seis meses</h2>
+  <p class="lede">Em IA, muita coisa muda em um ano. Por isso o plano detalha apenas o semestre em curso. A cada seis meses o Comitê de IA mede os ganhos, olha o que mudou nas ferramentas e replaneja o semestre seguinte. A primeira revisão acontece em junho de 2027.</p>
+  <div class="phases">
+    <article style="--c:var(--c2)"><div class="bar"></div><div class="yr">jan–jun</div><h3>Ciclo 1 · este plano</h3><p>Norma A2, licenças, trilha básica para todos, multiplicadores, linha de base, ciclos mensais nas áreas-meio e os primeiros casos de uso medidos.</p></article>
+    <article style="--c:var(--c3)"><div class="bar"></div><div class="yr">jun/27</div><h3>1ª revisão</h3><p>Balanço dos ganhos do Ciclo 1, diagnóstico do mercado de IA e escolha das iniciativas do Ciclo 2. Resultado apresentado ao Comex e ao Conselho.</p></article>
+    <article style="--c:var(--c4)"><div class="bar"></div><div class="yr">jul–dez</div><h3>Ciclo 2</h3><p>Planejado na revisão de junho, a partir dos resultados reais e do banco de iniciativas para os próximos ciclos.</p></article>
+    <article style="--c:var(--c1)"><div class="bar"></div><div class="yr">dez/27</div><h3>2ª revisão</h3><p>Diagnóstico anual dos ganhos efetivos e planejamento do Ciclo 3. Daí em diante, uma revisão a cada seis meses.</p></article>
+  </div>
+  <div class="rev">
+    <div><h3>O que a revisão avalia</h3><ul>
+      <li>Metas do ciclo: atingidas, parciais, não atingidas e por quê</li>
+      <li>Horas devolvidas e casos de uso validados no Painel de Ganhos</li>
+      <li>Adoção, capacitação, incidentes e custo por usuário</li>
+      <li>Novidades do mercado de IA, das ferramentas e da regulação</li>
+      <li>Pesquisa de uso e escuta das áreas e dos multiplicadores</li>
+    </ul></div>
+    <div><h3>Quem participa</h3><ul>
+      <li><b>Comitê de IA:</b> conduz a avaliação e propõe o novo ciclo</li>
+      <li><b>Multiplicadores e gestores:</b> validam ganhos e indicam prioridades</li>
+      <li><b>Comex:</b> aprova o plano do ciclo seguinte e o orçamento</li>
+      <li><b>Conselho de Administração:</b> recebe o balanço semestral</li>
+    </ul></div>
+    <div><h3>O que a revisão entrega</h3><ul>
+      <li>Relatório de resultados do ciclo encerrado</li>
+      <li>Plano do próximo ciclo: objetivos, metas, iniciativas e responsáveis</li>
+      <li>Ajustes na norma e na regra de uso, se necessário</li>
+      <li>Duração: até duas semanas, para não virar um novo projeto</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.goals div{background:var(--bg2);padding:24px 22px}
+.goals b{display:block;font-family:"Zilla Slab",serif;font-size:clamp(38px,4.4vw,56px);line-height:1;color:var(--c)}
+.goals span{font-size:15px}
+@media(max-width:760px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.goals.g8{grid-template-columns:repeat(4,minmax(0,1fr))}.goals small{display:block;font-weight:800;font-size:12.5px;color:var(--c);margin-bottom:6px}
+@media(max-width:900px){.goals.g8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="sintese"><div class="wrap">
+  <h2>Os 8 indicadores estratégicos do Ciclo 1</h2>
+  <p class="lede">São eles que dizem se o semestre deu certo. Medidos todo mês e apresentados ao Comex; quatro deles saem da mesma ficha de caso de uso do Painel de Ganhos.</p>
+  <div class="goals g8">
+    <div style="--c:var(--c1)"><small>Eixo 1</small><b>fev/27</b><span>Norma A2 e Regra de Uso em vigor</span></div>
+    <div style="--c:var(--c2)"><small>Eixo 2</small><b>12</b><span>casos de uso com ganho aferido</span></div>
+    <div style="--c:var(--c2)"><small>Eixo 2</small><b>~300 h</b><span>por mês devolvidas às equipes (a calibrar em março)</span></div>
+    <div style="--c:var(--c3)"><small>Eixo 3</small><b>−10%</b><span>no tempo dos relatórios do contrato piloto</span></div>
+    <div style="--c:var(--c3)"><small>Eixo 3</small><b>1</b><span>mapa de impacto (SROI) elaborado com apoio de IA</span></div>
+    <div style="--c:var(--c4)"><small>Eixo 4</small><b>1</b><span>prova de conceito no ar para o público</span></div>
+    <div style="--c:var(--c5)"><small>Eixo 5</small><b>100%</b><span>dos usuários de IA com a trilha básica</span></div>
+    <div style="--c:var(--c6)"><small>Eixo 6</small><b>5</b><span>atualizações mensais do Painel de Ganhos</span></div>
+  </div>
+</div></section>
+
+<style>
+.eixo{scroll-margin-top:70px;padding:clamp(40px,5vw,80px) max(5vw,16px);border-top:1px solid var(--line)}
+.ehead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-bottom:28px}
+.enum{width:clamp(76px,9vw,116px);aspect-ratio:1;background:var(--c);color:var(--on);display:grid;place-items:center;font-family:"Zilla Slab",serif;font-size:clamp(42px,5vw,64px);font-weight:700;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.ehead small{font-weight:800;color:var(--c);font-size:14px}
+.ehead h2{margin:4px 0 10px}
+.obj{font-family:"Zilla Slab",serif;font-size:clamp(20px,2vw,24px);line-height:1.25;border-left:5px solid var(--c);padding-left:16px;max-width:60ch;margin:0 0 12px}
+.ebody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.ind th:not(:first-child),.ind td:not(:first-child){text-align:right;white-space:nowrap}
+.ind td:first-child{font-weight:600}
+.ind td.b{color:var(--mute);font-weight:500}
+.ind td.m{color:var(--c);font-weight:700}
+.ind tr.st td{font-weight:800}.ind tr.st td:first-child{font-weight:800}
+.ind tr.st{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.ind tr.sec td{color:var(--mute);font-weight:400!important}.ind tr.sec td.m{color:color-mix(in srgb,var(--c) 70%,var(--mute));font-weight:600!important}
+.star{display:table;font-size:11.5px;font-weight:800;color:var(--on);background:var(--c);padding:2px 8px;border-radius:999px;margin:0 0 4px;white-space:nowrap}
+.star+br{display:none}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.rule div{background:var(--card);padding:14px 18px;font-size:15px;border-left:5px solid var(--c2)}
+.rule div+div{border-left-color:var(--line)}
+@media(max-width:700px){.rule{grid-template-columns:1fr}}
+.sub{font-weight:800;font-size:14px;color:var(--mute);margin:0 0 10px}
+details.ini{border-top:1px solid var(--line)}
+details.ini:last-child{border-bottom:1px solid var(--line)}
+details.ini summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;min-height:48px}
+details.ini summary::-webkit-details-marker{display:none}
+details.ini summary::before{content:"+";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--on);font-weight:800;font-size:19px;line-height:1;transition:transform .2s}
+details.ini[open] summary::before{content:"−";transform:rotate(180deg)}
+details.ini summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+details.ini summary b{display:block;font-weight:700}
+details.ini summary span{font-size:13.5px;color:var(--mute)}
+.ibody{padding:0 0 18px 44px;font-size:15px}
+.ibody ul{margin:6px 0 10px;padding-left:1.1em}
+.ibody .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.ibody .meta b{color:var(--ink)}
+@media(max-width:900px){.ebody{grid-template-columns:1fr}}
+@media(max-width:520px){.ehead{grid-template-columns:1fr}.ibody{padding-left:0}}
+</style>
+<section id="eixos" class="band" style="padding-bottom:0"><div class="wrap">
+  <h2>Eixos, objetivos, metas e iniciativas do Ciclo 1</h2>
+  <p class="lede">Cada eixo tem um objetivo estratégico, indicadores com linha de base e metas para março e junho de 2027, e iniciativas do semestre com responsável, prazo e entregas. Clique no <b>+</b> para ver o detalhe de cada iniciativa.</p>
+  <div class="rule"><div><b>★ Indicadores estratégicos (8):</b> medidos e reportados todo mês ao Comex. São eles que dizem se o Ciclo 1 deu certo.</div><div><b>Indicadores de acompanhamento:</b> observados quando o dado já existir, sem coleta dedicada. Podem ser descartados na revisão de junho.</div></div>
+  <p class="small mute" style="margin-top:14px">"A medir" indica linha de base a levantar até março de 2027. Responsáveis são sugestões por área, para validação do GT.</p>
+</div></section>
+<div id="eixosList"></div>
+
+<style>
+.gantt{display:grid;grid-template-columns:150px repeat(6,minmax(100px,1fr));min-width:860px;font-size:13px}
+.gantt .hd{font-weight:800;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.gantt .hd.y{color:var(--ink)}
+.gantt .lane{grid-column:1;padding:10px 8px 10px 0;font-weight:700;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+.gantt .lane i{flex:none;width:12px;height:12px;margin-top:4px;background:var(--c);border-radius:2px}
+.gantt .cell{border-top:1px solid var(--line);border-left:1px dashed var(--line)}
+.gantt .bar{margin:4px 3px;padding:5px 8px;background:var(--c);color:var(--on);font-weight:700;border-radius:3px;line-height:1.25;align-self:start;z-index:1}
+.gantt .bar.soft{background:color-mix(in srgb,var(--c) 30%,var(--card));color:var(--ink);font-weight:600}
+.miles{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.miles span{background:var(--card);padding:8px 12px;font-size:14px;border-left:4px solid var(--c2)}
+</style>
+<section class="band alt" id="roteiro"><div class="wrap">
+  <h2>Roteiro do Ciclo 1</h2>
+  <p class="lede">O primeiro semestre de 2027, mês a mês. Barras cheias são entregas e barras claras são frentes contínuas. Junho termina com a primeira revisão.</p>
+  <div class="scroll" tabindex="0" aria-label="Roteiro em grade, role na horizontal"><div class="gantt" id="gantt"></div></div>
+  <div class="miles">
+    <span><b>jan/2027</b> IA do Protheus escolhida e contratada</span>
+    <span><b>fev/2027</b> Norma A2 publicada e Painel de Ganhos no ar</span>
+    <span><b>mar/2027</b> 100% dos usuários com trilha básica e metas calibradas</span>
+    <span><b>mai/2027</b> Piloto de prestação de contas em um contrato</span>
+    <span><b>jun/2027</b> Prova de conceito no ar, 2 propostas de piloto ao público, 1ª revisão e plano do Ciclo 2</span>
+  </div>
+</div></section>
+
+
+<style>
+.nextg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.nextg div{background:var(--card);padding:16px 18px;border-left:6px solid var(--c)}
+.nextg small{font-weight:800;font-size:12.5px;color:var(--c)}
+.nextg b{display:block;margin:2px 0 4px}
+.nextg span{font-size:14.5px;color:var(--mute)}
+</style>
+<section class="band" id="proximos"><div class="wrap">
+  <h2>Banco de iniciativas para os próximos ciclos</h2>
+  <p class="lede">Ideias já mapeadas que ficam fora do Ciclo 1. Elas não são compromisso: na revisão de junho, o Comitê decide quais entram no Ciclo 2, com base nos resultados e no que mudou no mercado de IA.</p>
+  <div class="nextg" id="nextList"></div>
+</div></section>
+
+<style>
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 8px;position:relative}
+.loop div{background:var(--card);padding:18px 16px;position:relative;border-top:5px solid var(--c)}
+.loop div::after{content:"→";position:absolute;right:-14px;top:40%;font-size:20px;color:var(--mute);z-index:2}
+.loop div:last-child::after{content:""}
+.loop b{display:block;font-family:"Zilla Slab",serif;font-size:20px;margin-bottom:4px}
+.loop span{font-size:14px;color:var(--mute)}
+.loopback{font-size:14px;color:var(--mute);text-align:center;border:1px dashed var(--line);border-top:0;padding:6px;margin:0 8% 34px}
+.gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.org{display:grid;gap:10px}
+.org div{padding:14px 18px;background:var(--card);border-left:6px solid var(--c)}
+.org b{display:block}
+.org span{font-size:14px;color:var(--mute)}
+.org .ind1{margin-left:24px}.org .ind2{margin-left:48px}.org .ind3{margin-left:72px}
+@media(max-width:860px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop div::after{display:none}.gov{grid-template-columns:1fr}}
+@media(max-width:520px){.org .ind1,.org .ind2,.org .ind3{margin-left:0}}
+</style>
+<section class="band" id="execucao"><div class="wrap">
+  <h2>Execução: ciclos mensais, entregas visíveis</h2>
+  <p class="lede">Dentro de cada semestre, o trabalho roda em ciclos de quatro semanas, no espírito do Scrum. Cada ciclo escolhe de dois a quatro casos de uso do backlog, entrega, mede e mostra o resultado para toda a organização.</p>
+  <div class="loop">
+    <div style="--c:var(--c6)"><b>Backlog</b><span>Fichas de caso de uso priorizadas por ganho × esforço × risco</span></div>
+    <div style="--c:var(--c2)"><b>Planejamento</b><span>1ª segunda do mês, 1 h: casos do ciclo, donos e linha de base</span></div>
+    <div style="--c:var(--c3)"><b>Ciclo de 4 semanas</b><span>Check-in semanal de 30 min com multiplicadores, TI e Compliance</span></div>
+    <div style="--c:var(--c4)"><b>Demo do Mês</b><span>Última sexta, 30 min, aberta a todos: antes, depois e horas</span></div>
+    <div style="--c:var(--c1)"><b>Retrospectiva</b><span>20 min: o que melhorar no próximo ciclo. Resultado vai ao Comex</span></div>
+  </div>
+  <div class="loopback">e o ciclo recomeça, com o painel de ganhos atualizado</div>
+
+  <div class="gov">
+    <div>
+      <h3>Estrutura de governança</h3>
+      <div class="org">
+        <div style="--c:var(--c2)"><b>Conselho de Administração</b><span>Balanço semestral do plano e das metas-síntese</span></div>
+        <div class="ind1" style="--c:var(--c3)"><b>Diretor-geral e Comex</b><span>Patrocínio do plano; resultado mensal; aprova o plano de cada semestre e o orçamento</span></div>
+        <div class="ind2" style="--c:var(--c1)"><b>Comitê de IA (o GT, tornado permanente)</b><span>Dono do backlog; aprova casos de uso; conduz a revisão semestral; mantém a norma e o painel</span></div>
+        <div class="ind3" style="--c:var(--c6)"><b>Núcleo: TI, Compliance e Encarregado, Processos, Pessoas &amp; Cultura</b><span>Licenças, homologação, regra de uso, LGPD, trilhas, método</span></div>
+        <div class="ind3" style="--c:var(--c4)"><b>Rede de Multiplicadores de IA</b><span>Um por área-meio e por equipamento, com 10% do tempo dedicado</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Definição de "pronto" para um caso de uso</h3>
+      <table><tbody>
+        <tr><td>1</td><td>Ficha preenchida e autorizada pelo gestor da área (norma, item 5.4)</td></tr>
+        <tr><td>2</td><td>Regra de uso checada (verde, amarelo ou vermelho) e ferramenta homologada</td></tr>
+        <tr><td>3</td><td>Linha de base medida: tempo da tarefa sem IA</td></tr>
+        <tr><td>4</td><td>Equipe usando por 4 semanas, com revisão humana do resultado</td></tr>
+        <tr><td>5</td><td>Ganho aferido a 30 e 90 dias e validado pelo gestor</td></tr>
+        <tr><td>6</td><td>Assistente ou instrução publicado na biblioteca para reuso pelos outros equipamentos</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+.steps div{border-top:4px solid var(--c);padding-top:12px}
+.steps b{display:block;font-family:"Zilla Slab",serif;font-size:20px;margin-bottom:4px}
+.steps span{font-size:15px;color:var(--mute)}
+.formula{font-family:"Zilla Slab",serif;font-size:clamp(20px,2.4vw,28px);background:var(--card);padding:18px 22px;border-left:6px solid var(--c2);margin-bottom:30px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--card);padding:clamp(18px,3vw,32px);align-items:start}
+.calc label{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
+.calc input{display:block;width:100%;font:16px Figtree,sans-serif;padding:10px 12px;margin-top:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;border-radius:4px}
+.calc input:focus-visible{outline:2px solid var(--c2)}
+.out .big{font-family:"Zilla Slab",serif;font-size:clamp(40px,5.5vw,64px);line-height:1;background:var(--c2);color:var(--on);display:inline-block;padding:8px 14px}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:34px}
+.visit ol{padding-left:1.2em;margin:0}.visit li{margin-bottom:6px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.calc,.visit{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="medicao"><div class="wrap">
+  <h2>Medição: ganho comprovado, não declarado</h2>
+  <p class="lede" data-part="1">Todo caso de uso entra no painel com o tempo antes da IA e o tempo depois, incluindo a revisão humana. O gestor valida e a soma vira o principal indicador do plano.</p>
+  <div class="steps" data-part="1">
+    <div style="--c:var(--c6)"><b>Ficha do caso</b><span>Área, dono, tarefa, frequência mensal, ferramenta, cor da informação e autorização do gestor. Cinco minutos para preencher.</span></div>
+    <div style="--c:var(--c2)"><b>Linha de base</b><span>Duas ou três execuções cronometradas sem IA, ou o histórico. Se a tarefa já mudou, o gestor estima e marca como estimado.</span></div>
+    <div style="--c:var(--c3)"><b>Aferição a 30 e 90 dias</b><span>Tempo com IA, qualidade (erros, retrabalho, nota de quem recebe) e adoção (a equipe continua usando?).</span></div>
+    <div style="--c:var(--c4)"><b>Validação e painel</b><span>O gestor confirma os números e o caso entra no Painel de Ganhos, consolidado mensalmente para o Comex.</span></div>
+  </div>
+  <div class="formula" data-part="1">Horas devolvidas por mês = (tempo antes − tempo depois) × vezes por mês</div>
+
+  <div class="calc" data-part="2">
+    <form id="cf" onsubmit="return false">
+      <p class="small mute" style="margin-bottom:14px">Simulação com valores de exemplo. Os números reais de usuários e custo-hora estão sendo levantados.</p>
+      <label>Pessoas que usam IA no trabalho<input id="c1" type="number" inputmode="numeric" min="0" value="200"></label>
+      <label>Horas economizadas por pessoa por semana<input id="c2" type="number" inputmode="decimal" min="0" step="0.5" value="2"></label>
+      <label>Custo-hora médio com encargos (R$)<input id="c3" type="number" inputmode="decimal" min="0" value="55"></label>
+      <label>Semanas trabalhadas no ano<input id="c4" type="number" inputmode="numeric" min="0" max="52" value="44"></label>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="small mute" style="font-weight:700;margin-bottom:8px">Horas devolvidas por ano</div>
+      <div class="big" id="o1">—</div>
+      <p style="margin-top:14px">equivalente a <b id="o2">—</b> pessoas em tempo integral (1.760 h/ano)</p>
+      <p>valor do tempo: <b id="o3">—</b></p>
+      <p class="small mute">Tempo devolvido não é economia de caixa. Ele vira dinheiro quando evita contratação, hora extra ou terceirização, ou quando é reinvestido na missão.</p>
+    </div>
+  </div>
+
+  <div class="visit" data-part="2">
+    <div>
+      <h3>Visitas de retorno aos casos-semente</h3>
+      <p>Em janeiro de 2027, o Comitê volta às áreas já treinadas (orçamento, Pessoas &amp; Cultura e Processos) para medir o ganho existente. São os três primeiros números do painel e a prova de conceito do método.</p>
+    </div>
+    <div>
+      <h3>Roteiro de 30 minutos</h3>
+      <ol>
+        <li>Que tarefa mudou? Mostre o antes e o depois.</li>
+        <li>Quanto tempo levava antes? E agora, contando a revisão?</li>
+        <li>Quantas vezes por mês a tarefa acontece?</li>
+        <li>A qualidade mudou? Erros, retrabalho, retorno de quem recebe?</li>
+        <li>Que informação entra na IA? (checagem da regra de uso)</li>
+        <li>O que a equipe fez com o tempo liberado? Qual é o próximo caso?</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.risks td:first-child{font-weight:700;width:30%}
+.risks td:nth-child(2){white-space:nowrap}
+.lvl{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;color:var(--on)}
+</style>
+<section class="band" id="riscos"><div class="wrap">
+  <h2>Riscos e respostas</h2>
+  <div class="scroll"><table class="stack risks"><thead><tr><th>Risco</th><th>Nível</th><th>Resposta do plano</th></tr></thead><tbody>
+    <tr><td>Vazamento de dados pessoais ou confidenciais</td><td><span class="lvl" style="background:var(--c5)">Alto</span></td><td>Regra verde, amarelo e vermelho; só ferramentas corporativas sem treino de modelos com dados do idg; licença condicionada à trilha básica; canal de incidentes sem punição ao relato de boa-fé</td></tr>
+    <tr><td>Erro de IA em relatório ou documento oficial</td><td><span class="lvl" style="background:var(--c5)">Alto</span></td><td>Revisão humana obrigatória e dono nomeado em cada caso; conferência cruzada na prestação de contas</td></tr>
+    <tr><td>Ganhos superestimados</td><td><span class="lvl" style="background:var(--c2)">Médio</span></td><td>Linha de base, validação do gestor, nota de quem recebe o produto e amostras cronometradas</td></tr>
+    <tr><td>Uso informal persistente</td><td><span class="lvl" style="background:var(--c2)">Médio</span></td><td>Licença para todos que precisam; pesquisa semestral anônima; ferramentas oficiais mais úteis que as alternativas</td></tr>
+    <tr><td>Resistência das equipes, medo de substituição</td><td><span class="lvl" style="background:var(--c2)">Médio</span></td><td>Mensagem clara: o tempo devolvido vai para a missão; multiplicadores da própria equipe; Demo do Mês com protagonismo das áreas</td></tr>
+    <tr><td>Custo de licenças sem retorno</td><td><span class="lvl" style="background:var(--c1)">Controlado</span></td><td>Custo por usuário ativo monitorado; licença revista se não houver uso em 60 dias</td></tr>
+    <tr><td>Ferramentas e preços de IA mudam rapidamente</td><td><span class="lvl" style="background:var(--c2)">Médio</span></td><td>Plano por semestre, com revisão em junho e dezembro; portfólio de ferramentas revisto a cada ciclo</td></tr>
+    <tr><td>Mudança no marco legal da IA</td><td><span class="lvl" style="background:var(--c1)">Controlado</span></td><td>Norma revista nas revisões semestrais, quando necessário; acompanhamento do PL 2.338/2023 pelo Jurídico e Compliance</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.d90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.d90 article{background:var(--card);padding:22px;border-top:6px solid var(--c)}
+.d90 .m{font-family:"Zilla Slab",serif;font-size:30px;color:var(--c);line-height:1}
+.d90 h3{font-size:20px;margin:6px 0 12px}
+.d90 ul{list-style:none;padding:0;margin:0}
+.d90 li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15px}
+.d90 li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border:2px solid var(--c);border-radius:3px}
+@media(max-width:860px){.d90{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="largada"><div class="wrap">
+  <h2>Primeiros 90 dias</h2>
+  <p class="lede">A largada de 2027, mês a mês. Ao fim de março o idg terá regra nova, todos capacitados, metas calibradas e os primeiros casos medidos.</p>
+  <div class="d90">
+    <article style="--c:var(--c2)"><div class="m">Janeiro</div><h3>Fundação</h3><ul>
+      <li>Comitê de IA instituído, com patrocínio do diretor-geral</li>
+      <li>Multiplicadores indicados por cada diretoria e equipamento</li>
+      <li>TI confirma licenças, plano contratado e custo</li>
+      <li>Pesquisa-relâmpago de uso de IA (5 perguntas, 1 semana)</li>
+      <li>Visitas de retorno: orçamento, P&amp;C e Processos</li>
+      <li>Início da trilha básica</li>
+      <li>Solução de IA para o Protheus escolhida e contratada</li>
+    </ul></article>
+    <article style="--c:var(--c3)"><div class="m">Fevereiro</div><h3>Regra e primeiro ciclo</h3><ul>
+      <li>Norma A2 e Regra de Uso publicadas</li>
+      <li>Painel de Ganhos no ar com os casos-semente</li>
+      <li>Ciclo 1: Compras e Suprimentos</li>
+      <li>1ª Demo do Mês</li>
+      <li>Radar de soluções de IA para o público iniciado</li>
+      <li>Homologação expressa com prazo de 15 dias úteis</li>
+    </ul></article>
+    <article style="--c:var(--c4)"><div class="m">Março</div><h3>Escala inicial</h3><ul>
+      <li>Ciclo 2: Orçamento e Financeiro</li>
+      <li>100% dos usuários de IA com trilha básica</li>
+      <li>Metas de horas e prazos calibradas com as linhas de base</li>
+      <li>IA do Protheus em uso em uma área</li>
+      <li>1º relatório trimestral ao Comex e preparação da revisão de junho</li>
+    </ul></article>
+  </div>
+</div></section>
+
+<style>
+.src{columns:2 340px;column-gap:40px;font-size:14px;color:var(--mute)}
+.src li{break-inside:avoid;margin-bottom:8px}
+</style>
+<footer class="band" id="fontes"><div class="wrap">
+  <h3>Fontes</h3>
+  <ul class="src">
+    <li>idg, Relatório de Gestão 2025</li>
+    <li>idg, Norma Interna IDG-TIC-002-NOR-A1, Uso de Inteligência Artificial (17/09/2026)</li>
+    <li>Assembleia Legislativa de Minas Gerais, Direcionamento Estratégico 2020–2030 (referência de estrutura)</li>
+    <li>Governo do Distrito Federal, Plano Estratégico 2019–2060, edição revisada 2023 (referência de estrutura)</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey, The state of AI in 2026</a></li>
+    <li><a href="https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/">Microsoft e LinkedIn, Work Trend Index 2024</a></li>
+    <li><a href="https://papers.ssrn.com/abstract=4573321">Dell'Acqua et al., Navigating the Jagged Technological Frontier</a></li>
+    <li><a href="https://www.nber.org/papers/w31161">Brynjolfsson, Li e Raymond, Generative AI at Work</a></li>
+    <li><a href="https://artsandculture.google.com/story/FgXBv1J5yFLKYQ">Google Arts &amp; Culture, experimentos de IA generativa com The Met</a></li>
+    <li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001:2023</a></li>
+    <li><a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/157233">Senado Federal, PL 2.338/2023</a></li>
+    <li><a href="https://www.anthropic.com/legal/commercial-terms">Anthropic, Termos Comerciais</a> e <a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub">Google, Privacy Hub do Gemini no Workspace</a></li>
+  </ul>
+  <p class="small mute" style="margin-top:20px">Documento de trabalho do GT de Governança para uso de IA. Elaborado com apoio de IA (Claude) e sujeito à revisão e validação do GT e da diretoria.</p>
+</div></footer>
+</main>
+
+<style>
+#anexos{min-height:80vh}
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.atabs a{text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.atabs a[aria-current=page]{background:var(--c2);color:var(--on);border-color:var(--c2)}
+.card{border:1px solid var(--line);padding:clamp(18px,2.5vw,28px);margin-bottom:22px;background:var(--card)}
+.card header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:10px}
+.card .who{font-size:22px;font-weight:800;font-family:"Zilla Slab",serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.two ul{margin:0;padding-left:1.1em}.two li{margin-bottom:6px}
+.lbl{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.card details{border-top:1px solid var(--line);margin-top:16px}
+.card summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 0;font-weight:700;min-height:44px}
+.card summary::-webkit-details-marker{display:none}
+.card summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--c2);color:var(--on);font-size:18px;line-height:1}
+.card details[open]>summary::before{content:"−"}
+.lit{background:var(--bg);padding:18px 20px;font-size:15px}
+.lit p{max-width:80ch}.lit h4{margin:16px 0 6px;font-size:15px}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.full{color:var(--c4)}.half{color:var(--c2)}.none{color:var(--line)}
+.sem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.sem div{background:var(--card);padding:16px;border-top:8px solid var(--c)}
+.sem b{display:block;font-size:18px;margin-bottom:6px}
+.sem ul{margin:8px 0 0;padding-left:1.1em;font-size:15px}
+@media(max-width:760px){.two,.sem{grid-template-columns:1fr}}
+</style>
+<section id="anexos" class="band" hidden><div class="wrap">
+  <a href="#inicio" class="small mute" style="text-decoration:none">← voltar ao plano</a>
+  <h2 style="margin-top:14px">Anexos e contribuições do GT</h2>
+  <nav class="atabs" aria-label="Anexos">
+    <a href="#anexo-propostas" id="tabA">A · Propostas recebidas pelo GT</a>
+    <a href="#anexo-norma" id="tabB">B · Norma de IA: proposta de revisão</a>
+    <a href="#anexo-contrib" id="tabC">C · Contribuições do comitê no plano</a>
+  </nav>
+
+  <div id="panelA">
+    <h3>O que o grupo propôs</h3>
+    <p class="lede">Cinco propostas recebidas entre 01 e 03/12/2026. Todas convergem em mapear o uso, orientar com base na norma e capacitar. Elas divergem no escopo: três priorizam governança e proteção (Luiz Fernando Moura, Mylenna, Márcia) e duas priorizam adoção e produtividade (Felipe, Luiz Lima). Nenhuma mede ganho com linha de base em toda a organização.</p>
+    <div class="scroll" style="margin:20px 0 30px"><table class="mx"><thead><tr><th>Tema</th><th>Luiz F. Moura</th><th>Mylenna</th><th>Felipe</th><th>Márcia</th><th>Luiz Lima</th></tr></thead><tbody id="mx"></tbody></table></div>
+    <p class="small mute" style="margin-top:-20px;margin-bottom:28px"><b class="full">●</b> trata bem · <b class="half">◐</b> trata em parte · <b class="none">○</b> não trata</p>
+  <article class="card">
+    <header><span class="who">Luiz Fernando Moura</span><span class="mute small">Coordenador de Processos · e-mail de 01/12</span></header>
+    <p><strong>Em uma frase:</strong> fazer um POP que complemente a norma e criar um mecanismo, que pode usar a própria IA, para mapear o uso.</p>
+    <div class="two">
+      <div><div class="lbl">Pontos fortes</div><ul><li>Liga o POP à norma existente, sem reinventar regra.</li><li>Usa o mapeamento como base para homologar novas ferramentas.</li></ul></div>
+      <div><div class="lbl">Atenção</div><ul><li>Os "indicadores" são entregas (POP pronto, mapeamento feito), sem meta numérica nem prazo.</li><li>Não diz quem responde ao mapeamento nem com que frequência.</li></ul></div>
+    </div>
+    <details><summary>Texto original</summary><div class="lit">
+      <p>Olá, Sergio! Tudo bem?</p>
+      <p>A ideia da área de Processos no comitê é apoiar a construção de um processo bem estruturado que oriente os colaboradores sobre como utilizar a inteligência artificial no idg de forma segura, aproveitando os benefícios da tecnologia sem comprometer a segurança das nossas informações.</p>
+      <p>Pensando nos indicadores, acredito que podemos trabalhar inicialmente com duas frentes:</p>
+      <p>Estruturação do Processo: como já temos uma norma que estabelece as diretrizes para a utilização da IA no idg, a ideia é construir e disponibilizar um POP que complemente essa norma e oriente os colaboradores, de forma prática, sobre como utilizar a tecnologia de maneira adequada e segura no dia a dia.</p>
+      <p>Mapeamento da utilização de IA: pensar em algum mecanismo, utilizando a própria inteligência artificial, que nos ajude a entender como os colaboradores estão utilizando essa tecnologia no dia a dia de trabalho.</p>
+      <p>Acredito que podemos considerar essas duas entregas como indicadores iniciais. Dessa forma, além de termos um processo bem definido, conseguiremos conhecer melhor a realidade dos colaboradores e identificar oportunidades de utilização da IA. Essas informações também poderão servir de base para a avaliação e homologação de novas ferramentas de inteligência artificial no idg, considerando as necessidades das áreas e os requisitos de segurança da informação.</p>
+      <p>Atenciosamente,<br>Luiz Fernando Moura<br>Coordenador de Processos</p>
+    </div></details>
+  </article>
+
+  <article class="card">
+    <header><span class="who">Mylenna</span><span class="mute small">texto enviado ao coordenador</span></header>
+    <p><strong>Em uma frase:</strong> mapear o uso com uma pesquisa curta (Google Forms), consolidar as orientações num POP alinhado ao Laboratório de Inovação do MDA e divulgar por comunicado interno.</p>
+    <div class="two">
+      <div><div class="lbl">Pontos fortes</div><ul><li>Primeiro indicador mensurável: taxa de resposta da pesquisa.</li><li>Propõe uma forma de trabalho mais enxuta (documento compartilhado, reuniões periódicas).</li><li>Lembra de conectar o GT às iniciativas do Museu do Amanhã.</li></ul></div>
+      <div><div class="lbl">Atenção</div><ul><li>A taxa de resposta não tem meta, e o POP e o comunicado são entregas.</li><li>Nada mede se o POP é seguido nem se gera ganho.</li><li>A frase "reuniões a cada duas" ficou incompleta (provavelmente semanas).</li></ul></div>
+    </div>
+    <details><summary>Texto original</summary><div class="lit">
+      <p><strong>GT - Governança para uso de IA</strong></p>
+      <p>A ideia do grupo é mapear o uso de ferramentas de IA no idg para orientar os colaboradores de forma segura, sem colocar em risco informações sensíveis do idg.</p>
+      <p>Como principal entrega, podemos alinhar o que já vem sendo construído pelo GT às iniciativas do Laboratório de Inovação do MDA, as orientações consolidadas e disponibilizadas através de um POP, que serão embasadas a partir das diretrizes apontadas na Norma Interna já elaborada.</p>
+      <p>Para dar mais agilidade, acredito que podemos simplificar o levantamento sobre o uso da IA, utilizando uma pesquisa mais curta através do Google Forms (ou outro mecanismo a definir). Também podemos centralizar os comentários em um documento compartilhado e realizar reuniões a cada duas, para tornar a dinâmica mais objetiva.</p>
+      <p>Como indicadores, podemos acompanhar a taxa de resposta da pesquisa, a aprovação e publicação do POP e o envio de um comunicado interno para divulgar o documento revisado.</p>
+    </div></details>
+  </article>
+
+  <article class="card">
+    <header><span class="who">Felipe Montenegro</span><span class="mute small">documento "Propósito para o GT IA no IDG"</span></header>
+    <p><strong>Em uma frase:</strong> um comitê que conduz a adoção de IA para ganhar produtividade, principalmente na prestação de contas, com 4 objetivos, metas de 6 meses e cronograma.</p>
+    <div class="two">
+      <div><div class="lbl">Pontos fortes</div><ul><li>A proposta mais estruturada: propósito, objetivos, metas numéricas, governança e cronograma.</li><li>Diagnóstico em três fontes (questionário, levantamento técnico da TI, ponto focal por área).</li><li>Trata o uso não homologado de frente: cada ferramenta tem destino (substituir, homologar ou proibir).</li><li>Prevê um diretor patrocinador.</li></ul></div>
+      <div><div class="lbl">Atenção</div><ul><li>Não menciona o POP.</li><li>As metas de 20% menos tempo e 80% treinados não têm linha de base.</li><li>Os indicadores de capacitação são vagos e a célula da tabela está truncada.</li><li>Ele escreve "ponto focal por aparelho" num trecho e "por área" em outro. Vale padronizar.</li></ul></div>
+    </div>
+    <details><summary>Texto original</summary><div class="lit">
+      <h4>Propósito</h4>
+      <p>O Comitê de IA conduz a adoção de IA no IDG para ganhar produtividade e qualidade, principalmente na prestação de contas, sem expor dados relevantes do idg.</p>
+      <h4>Objetivos</h4>
+      <ol>
+        <li>Conhecer o uso real: mapear quais ferramentas de IA são de fato usadas, por quem e para quê, inclusive as não homologadas, e quais são as necessidades de cada perfil e área.</li>
+        <li>Proteger dados e reduzir o uso não homologado: trazer o uso informal para ferramentas homologadas e controladas, com atenção a dados pessoais (LGPD).</li>
+        <li>Orientar a escolha de ferramentas e capacitar por perfil: oferecer a cada área (marketing, financeiro, produção cultural e outras) ferramentas recomendadas e treinamento sob medida, no lugar da escolha por indicação informal.</li>
+        <li>Gerar valor nos processos prioritários: aplicar IA onde há ganho mensurável, em especial prestação de contas e relatórios a patrocinadores.</li>
+      </ol>
+      <h4>Metas e indicadores</h4>
+      <div class="scroll"><table class="stack"><thead><tr><th>Objetivo</th><th>Meta em 6 meses (sugerida)</th><th>Indicador</th></tr></thead><tbody>
+        <tr><td>Conhecer o uso real</td><td>Diagnóstico concluído em 30 dias, combinando questionário reduzido (até 10 minutos), levantamento técnico da TI e conversa com um ponto focal por área; resposta de pelo menos 70% em cada área</td><td>Taxa de resposta por área e unidade; ferramentas de IA identificadas, demandas não atendidas perfis e necessidades mapeados por área</td></tr>
+        <tr><td>Proteger dados</td><td>Toda ferramenta não homologada identificada com destino definido (substituir, homologar ou proibir)</td><td>Ferramentas não homologados ativos; incidentes por gravidade; pedidos de avaliação respondidos no prazo</td></tr>
+        <tr><td>Orientar e capacitar</td><td>Catálogo de ferramentas recomendadas por área publicado em 90 dias; trilhas de treinamento por perfil, com 80% dos colaboradores treinados em 6 meses</td><td>Melhoria nas entregas do colaboradores treinados, percepção das lideranças. (pesquisa breve se for o caso)</td></tr>
+        <tr><td>Gerar valor</td><td>3 a 5 casos de uso em produção, em áreas prioritárias; 20% menos tempo de elaboração de relatórios e prestação de contas nos casos-piloto</td><td>Casos de uso ativos; horas economizadas por caso; prazo de entrega dos relatórios</td></tr>
+      </tbody></table></div>
+      <h4>Funcionamento</h4>
+      <ul>
+        <li>Composição: TI, Compliance e encarregado de dados, Pessoas &amp; Cultura, Processos e representantes das áreas-fim (prestação de contas, captação, programação e comunicação), com um ponto focal por aparelho.</li>
+        <li>Ritmo: reunião mensal de decisão; reunião de trabalho reduzida a cada 15 dias, se necessário; relatório bimestral dos indicadores à diretoria.</li>
+        <li>Decisões do comitê: homologar ferramentas, aprovar e priorizar casos de uso por impacto e risco, manter um inventário de casos de uso, atualizar a norma e reavaliar o ritmo dos treinamentos em função dos retornos observados.</li>
+        <li>Patrocínio: um diretor responsável remove obstáculos e arbitra prioridades.</li>
+      </ul>
+      <h4>Cronograma em 6 meses</h4>
+      <ol>
+        <li>Formação do grupo de trabalho: formalizar o comitê, o patrocinador e o calendário; publicar a lista de ferramentas homologadas. A primeira reunião é o marco mais importante desta etapa: nela se alinham objetivos, papéis e metas, define-se o desenho do diagnóstico e se confirma o apoio do patrocinador, o que condiciona todas as etapas seguintes.</li>
+        <li>Diagnóstico (30 dias): aplicar o questionário reduzido, complementado por levantamento técnico da TI e por um ponto focal em cada área.</li>
+        <li>Análise e plano de ação (cerca de 15 dias, estimativa): consolidar o mapa de uso real, de riscos e de necessidades por área; definir a metodologia de treinamento, local e a distância, e o catálogo de ferramentas recomendadas por área.</li>
+        <li>Piloto local (60 dias): aplicar a metodologia definida, com supervisão do comitê, em 2 ou 3 casos de uso.</li>
+        <li>Fechamento e replicação (60 a 90 dias): consolidar os resultados do piloto, ajustar a metodologia e replicá-la nas unidades mais distantes, com apresentação dos resultados à diretoria.</li>
+      </ol>
+      <p>Felipe Montenegro</p>
+    </div></details>
+  </article>
+
+  <article class="card">
+    <header><span class="who">Márcia Pimentel Carneiro</span><span class="mute small">Governança e Compliance · e-mail e PDF de 03/12</span></header>
+    <p><strong>Em uma frase:</strong> pôr a norma em prática com foco em LGPD, com procedimento conjunto TI + Compliance, cláusulas contratuais com fornecedores de IA e capacitação obrigatória. Também propõe ampliar o escopo para as soluções de IA nos equipamentos (Iris+, Ask Mona).</p>
+    <div class="two">
+      <div><div class="lbl">Pontos fortes</div><ul><li>Explica a origem do GT (preocupação do Nivaldo → norma → procedimento).</li><li>Indicadores com fórmula, frequência e meta.</li><li>A única que trata de contratos com fornecedores (sem treinar modelos com dados do idg).</li><li>Traz a IA voltada ao público e cita a pesquisa da Nailanna.</li></ul></div>
+      <div><div class="lbl">Atenção</div><ul><li>Metas absolutas (100% homologado, 0 incidentes) funcionam como princípio, mas são frágeis como meta: o denominador só existe depois do mapeamento, e "zero" pode desestimular as pessoas de reportar.</li><li>Testes de reidentificação e cláusulas padrão pedem capacidade jurídica e técnica. Falta dizer quem executa.</li><li>Não fala de ganho de produtividade.</li></ul></div>
+    </div>
+    <details><summary>Texto original (e-mail e documento)</summary><div class="lit">
+      <h4>E-mail</h4>
+      <p>Sérgio, bom dia!</p>
+      <p>Fico muito feliz com sua chegada ao grupo, seu conhecimento é muito importante para nos apoiar no processo de construção das diretrizes para avançarmos nesta frente.</p>
+      <p>O processo nasce de uma preocupação trazida pessoalmente pelo Nivaldo ao longo da sua atuação, com relação ao uso sem restrições à IA pelos nossos colaboradores. Por isso, propusemos a elaboração da Norma com o intuito de criar diretrizes mínimas para orientar e estabelecer limites para iniciarmos ações de monitoramento e orientação, para proteger o idg do uso indiscriminado da ferramenta e dos riscos associados à essa prática.</p>
+      <p>O passo seguinte, seria dizer como seguimos essas diretrizes criando o procedimento, os encontros do GT foram propostos com esse intuito pelos times de TI e Processos.</p>
+      <p>Hoje entendo que precisamos aproveitar o momento para extrapolar o tema para além do corporativo e olhar para as soluções que estão incorporadas ao negócio (Iris+ (MDA) e Ask Mona (Museu das Favelas)) e as que em breve poderão ser incorporadas.</p>
+      <p>Como tudo se faz de forma colaborativa e é muito importante reconhecer nossos colegas e a riqueza das nossas trocas, essa provocação vem das conversas que tenho tido com Nailana sobre a pesquisa que ela realizou, que muito contribuem para a proposta que encaminho como anexo a esse e-mail.</p>
+      <p>Sigo à disposição.</p>
+      <h4>Documento: GT de Inteligência Artificial — Proposta de Diretrizes, Metas e Indicadores de Desempenho (Foco: Compliance, Segurança &amp; LGPD)</h4>
+      <p><strong>1. Visão estratégica &amp; objetivo geral do GT</strong></p>
+      <p>Visão Estratégica: Consolidar o idg como referência em inovação museal e gestão cultural ética, garantindo que o uso da Inteligência Artificial — tanto nas operações corporativas quanto na mediação cultural em todos os espaços culturais sob nossa gestão — ocorra em estrita conformidade com a LGPD (Lei nº 13.709/2018), os padrões corporativos de segurança da informação e as diretrizes éticas internacionais (UNESCO e ICOM), preservando a confiança institucional, a diversidade cultural e a privacidade dos titulares.</p>
+      <p>Objetivo Geral: Sustentar e operacionalizar o modelo de governança estabelecido pela Norma Interna IDG-TIC-002-NOR-A, estruturando a avaliação contínua de riscos técnicos, legais e reputacionais; regulamentando as parcerias tecnológicas; garantindo a supervisão humana indispensável sobre os resultados algorítmicos e assegurando que nenhum dado pessoal, sensível ou estratégico seja exposto a ferramentas não homologadas ou públicas.</p>
+      <p><strong>2. Metas estruturantes do grupo de trabalho</strong></p>
+      <p>M1. Formalização Normativa &amp; Procedimento Operacional: Concluir e publicar o Procedimento Operacional conjunto entre TI e Compliance, detalhando o fluxo de submissão e homologação de soluções via suporte institucional (suporte.idg.org.br - formulário 'Avaliação de IA').</p>
+      <p>M2. Salvaguardas da LGPD &amp; Anonimização Robusta: Assegurar que nenhum dado pessoal ou confidencial seja inserido em ferramentas não homologadas; instituir testes formais de reidentificação para bases tratadas e garantir a revisão humana (Art. 20 da LGPD).</p>
+      <p>M3. Riscos Contratuais &amp; Parcerias Tecnológicas: Padronizar cláusulas obrigatórias de proteção de dados, propriedade intelectual e vedação expressa ao uso de prompts e dados do idg para treinamento externo de modelos (OpenAI, IBM, Ask Mona).</p>
+      <p>M4. Cultura, Capacitação &amp; Combate a Vieses: Executar programa contínuo de capacitação para colaboradores sobre uso ético, mitigação de vieses algorítmicos, identificação de alucinações e prevenção contra engenharia social apoiada por IA.</p>
+      <p><strong>3. Indicadores de desempenho (KPIs) &amp; frequência de medição</strong></p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Dimensão</th><th>Indicador estratégico</th><th>Métrica / critério de medição</th><th>Frequência</th><th>Meta</th></tr></thead><tbody>
+        <tr><td>Conformidade de TI</td><td>Índice de Homologação de Ferramentas de IA</td><td>(Ferramentas homologadas / Total de soluções em uso no idg) × 100</td><td>Mensal</td><td>100%</td></tr>
+        <tr><td>Segurança &amp; LGPD</td><td>Incidentes de Exposição de Dados por IA</td><td>Nº de vazamentos de dados pessoais ou segredos via ferramentas/prompts de IA</td><td>Contínua</td><td>0 incidentes</td></tr>
+        <tr><td>Gestão de Riscos</td><td>Avaliação Prévia de Projetos e Parcerias</td><td>(Novos projetos de IA com análise formal TI/Compliance / Total submetido) × 100</td><td>Por demanda</td><td>100%</td></tr>
+        <tr><td>Cultura &amp; Ética</td><td>Aderência aos Treinamentos Obrigatórios</td><td>(Colaboradores capacitados em uso seguro e ético / Total de usuários de IA) × 100</td><td>Semestral</td><td>≥ 90%</td></tr>
+        <tr><td>Governança</td><td>Eficácia do Desdobramento Normativo</td><td>Publicação formal do Procedimento Operacional conjunto (TI &amp; Compliance)</td><td>Ciclo GT</td><td>100% no prazo</td></tr>
+      </tbody></table></div>
+      <p><strong>4. Interfaces &amp; fundamentação normativa</strong></p>
+      <p>Normativos de Referência: Norma Interna IDG-TIC-002-NOR-A • Lei nº 13.709/2018 (LGPD, Art. 7, 11 e 20) • Código de Ética e Conduta do idg • Política de Segurança da Informação • Diretrizes Éticas UNESCO/ICOM.</p>
+      <p>Canais Oficiais: Chamados: suporte.idg.org.br (Formulário 'Avaliação de IA') | Privacidade: encarregado@idg.org.br | Compliance: compliance@idg.org.br</p>
+    </div></details>
+  </article>
+
+  <article class="card">
+    <header><span class="who">Luiz Lima</span><span class="mute small">Gerência de TI · one-pager de 03/12</span></header>
+    <p><strong>Em uma frase:</strong> ciclo ágil de 45 dias. Diagnóstico em 5 áreas-piloto com um Canvas de Oportunidades, depois 5 assistentes configurados em Gemini e Claude, oficinas práticas e meta de 30% menos tempo nas tarefas.</p>
+    <div class="two">
+      <div><div class="lbl">Pontos fortes</div><ul><li>A mais prática e a única que mede tempo antes e depois.</li><li>Confirma as ferramentas homologadas: Gemini e Claude.</li><li>Amarra cada etapa a um item da norma e diz quem é responsável.</li><li>Inclui adoção (75% de uso semanal), não só treinamento.</li></ul></div>
+      <div><div class="lbl">Atenção</div><ul><li>45 dias começando em dezembro atravessam Natal, Ano Novo e férias.</li><li>Mapeia só 5 áreas e não trata do uso informal no idg todo, que é a preocupação de origem do GT.</li><li>Não menciona o POP.</li><li>Cita a norma como NOR-A1, e Márcia como NOR-A. A versão vigente é a A1 (17/09/2026).</li></ul></div>
+    </div>
+    <details><summary>Texto original</summary><div class="lit">
+      <p><strong>GT de IA — Plano de Execução, Entregáveis, Metas e Indicadores (Horizonte de 45 Dias)</strong><br>Proponente: Luiz Lima (Gerência de TI) · Destinatário: Diretoria / GT de IA · Data: 03 de dezembro de 2026</p>
+      <h4>1. Objetivo e direcionamento estratégico</h4>
+      <p>Objetivo: Operacionalizar a Norma Interna de Uso de IA (IDG-TIC-002-NOR-A1) e acelerar a implantação segura e mensurável de Inteligência Artificial nos processos internos do IDG, partindo das dores reais das áreas com as ferramentas homologadas (Gemini e Claude).</p>
+      <p>Premissa: Com o normativo já publicado por Processos, Compliance e TI, o GT foca na aplicação prática — atuando sobre tarefas operacionais repetitivas com supervisão humana obrigatória, sem automatizar processos desestruturados.</p>
+      <h4>2. Metodologia de execução (ciclo ágil de 45 dias)</h4>
+      <div class="scroll"><table class="stack"><thead><tr><th>Etapa e prazo</th><th>Ação prática e alinhamento normativo</th><th>Responsáveis</th></tr></thead><tbody>
+        <tr><td>1. Diagnóstico Dirigido — Semanas 1 e 2</td><td>Entrevistas estruturadas em 5 áreas-piloto usando o Canvas de Oportunidades de IA para mapear tarefas repetitivas e dores reais.</td><td>Analistas de Processos + Gestores</td></tr>
+        <tr><td>2. Curadoria e Priorização — Semana 3</td><td>Ranqueamento por Impacto x Esforço, validação de prontidão dos dados (Data Readiness) e LGPD (itens 7.3 e 8 da Norma) para definir os casos da Onda 1.</td><td>Gerência de TI + Compliance</td></tr>
+        <tr><td>3. Implantação Onda 1 — Semanas 4 e 5</td><td>Configuração e entrega de 5 soluções/assistentes (Gemini e Claude) nas áreas-piloto, com supervisão humana obrigatória (item 6 da Norma).</td><td>TI + Processos + Pontos Focais</td></tr>
+        <tr><td>4. Adoção e Escala — Semana 6 (até Dia 45)</td><td>Oficinas práticas nas rotinas reais (item 7.11 da Norma) e abertura das próximas ondas via fluxo contínuo pelo formulário "Avaliação de IA" (item 7.9).</td><td>GT de IA + Pessoas &amp; Cultura</td></tr>
+      </tbody></table></div>
+      <h4>3. Entregáveis concretos do GT (próximos 45 dias)</h4>
+      <ul>
+        <li>Backlog Priorizado de Oportunidades: Levantamento das principais dores operacionais das 5 áreas-piloto, ranqueadas por impacto no negócio versus esforço técnico.</li>
+        <li>5 Pilotos de IA em Produção (Onda 1): Assistentes e fluxos rodando na rotina real das áreas-piloto, com aceite formal e revisão humana dos gestores (item 5.4 da Norma).</li>
+        <li>Assistentes Configurados (Gemini e Claude): Criação de Gems e Projetos prontos para os processos mapeados, eliminando a necessidade de prompts complexos pelos usuários.</li>
+        <li>Workshops Práticos de Adoção: Capacitação mão na massa nos processos reais das equipes da Onda 1 e validação crítica de resultados (item 7.11 da Norma).</li>
+      </ul>
+      <h4>4. Metas e indicadores de desempenho (KPIs)</h4>
+      <div class="scroll"><table class="stack"><thead><tr><th>Dimensão</th><th>Meta estabelecida</th><th>Indicador de acompanhamento (KPI)</th></tr></thead><tbody>
+        <tr><td>Velocidade de Entrega</td><td>Diagnóstico das 5 áreas-piloto em 15 dias e 5 pilotos (Onda 1) em operação em até 45 dias.</td><td>Nº de processos mapeados vs. Nº de soluções entregues no prazo.</td></tr>
+        <tr><td>Eficiência Operacional</td><td>Reduzir em no mínimo 30% o tempo gasto na execução das tarefas-alvo dos pilotos.</td><td>Tempo médio de execução da tarefa (horas/mês) antes vs. depois da IA.</td></tr>
+        <tr><td>Adoção na Onda 1</td><td>Capacitar 100% das equipes da Onda 1 e manter 75% usando semanalmente após 30 dias.</td><td>% de colaboradores capacitados que usam os assistentes semanalmente.</td></tr>
+        <tr><td>Governança e LGPD</td><td>100% das iniciativas aprovadas no fluxo "Avaliação de IA" e zero incidentes de vazamento.</td><td>% de soluções homologadas por TI/Compliance e nº de incidentes.</td></tr>
+      </tbody></table></div>
+    </div></details>
+  </article>
+
+  </div>
+
+  <div id="panelB" hidden>
+    <h3>A norma permite muito pouco onde a IA rende mais</h3>
+    <p class="lede">A Norma IDG-TIC-002-NOR-A1 (17/09/2026) já prevê homologação, anonimização, treinamento obrigatório e revisão humana. O problema está no item 7.3: ele veda inserir em <em>qualquer</em> ferramenta de IA dados pessoais, informações financeiras restritas, contratos e documentos confidenciais. A vedação vale também para Claude e Gemini corporativos.</p>
+    <div class="two" style="margin:24px 0">
+      <div class="card" style="margin:0"><div class="lbl">Conflitos dentro da própria norma</div><ul>
+        <li>O item 7.8 admite dados pessoais "por meio de ferramentas homologadas".</li>
+        <li>O item 8 veda informação restrita ou confidencial só "em ferramentas de uso geral ou públicas".</li>
+        <li>Na prática, a leitura literal do 7.3 torna irregulares o painel de orçamento, o organograma do RH e a prestação de contas.</li>
+      </ul></div>
+      <div class="card" style="margin:0"><div class="lbl">O que a revisão A2 propõe</div><ul>
+        <li>Nova redação do 7.3: o que pode entrar depende da cor da informação e do tipo de ferramenta.</li>
+        <li>Anexo I com a regra verde, amarelo e vermelho; Anexo II com requisitos da ferramenta corporativa.</li>
+        <li>Licença corporativa condicionada à trilha básica (7.1 e 7.11); ficha de caso de uso como autorização do gestor (5.4).</li>
+        <li>Novos itens: IA voltada ao público (7.12) e registro de resultados (7.13).</li>
+      </ul></div>
+    </div>
+    <h3>Regra de uso proposta</h3>
+    <div class="sem">
+      <div style="--c:var(--c4)"><b>Verde · pode usar</b>Em qualquer ferramenta homologada.<ul><li>Textos e apresentações sem dados pessoais</li><li>Normas e documentos públicos</li><li>Modelos e rascunhos</li></ul></div>
+      <div style="--c:var(--c2)"><b>Amarelo · só na conta corporativa</b>Claude ou Gemini do idg, com o mínimo necessário.<ul><li>Orçamento e finanças internas</li><li>Contratos, propostas, prestação de contas</li><li>Nome e cargo de colaboradores</li></ul></div>
+      <div style="--c:var(--c5)"><b>Vermelho · não pode</b>Salvo projeto aprovado por TI, Compliance e Encarregado.<ul><li>Documentos pessoais, dados bancários, salários individuais</li><li>Saúde e outros dados sensíveis</li><li>Senhas, credenciais, processos disciplinares, dados de menores</li></ul></div>
+    </div>
+    <p>O texto completo da proposta, com o quadro de alterações item a item e as referências, está no documento <a href="https://claude.ai/artifact/H5HSJMATkXrmmA9C9NoHof">Proposta de revisão A2: Norma de Uso de IA</a>.</p>
+  </div>
+
+  <div id="panelC" hidden>
+    <h3>Cada proposta do comitê, no lugar em que ela aparece no plano</h3>
+    <p class="lede">O plano foi construído a partir das cinco propostas recebidas. Abaixo, cada contribuição aparece com o ponto do plano que a reflete. Clique nos links para ir direto ao trecho. Um botão flutuante traz você de volta para cá.</p>
+    <div class="cscore" id="cScore"></div>
+    <div id="cList"></div>
+  </div>
+</div></section>
+
+<button id="backC" type="button" hidden>← Voltar às contribuições</button>
+<div id="pprog" aria-hidden="true"></div>
+<div id="pbar" role="toolbar" aria-label="Controles da apresentação">
+  <button id="pPrev" type="button" aria-label="Slide anterior">←</button>
+  <span class="cnt" id="pCnt">1 / 1</span>
+  <button id="pNext" type="button" aria-label="Próximo slide">→</button>
+  <span class="ttl" id="pTtl"></span>
+  <button id="pFull" type="button" aria-label="Tela cheia">⛶</button>
+  <button id="pExit" type="button">Sair (Esc)</button>
+</div>
+<script>
+{
+const E=[
+{n:1,c:'--c1',nome:'Governança, Ética e Segurança',curto:'Regras simples, uso seguro e rastreável',
+ obj:'Garantir que todo uso de IA no idg seja seguro, legal e rastreável, com regras simples que viabilizem o trabalho com documentos reais.',
+ pq:'Sem regra que funcione, o uso vai para contas pessoais. A revisão da norma, com homologação rápida, é a condição para todos os outros eixos.',
+ ind:[
+  ['Norma A2 e Regra de Uso publicadas','—','publicada (fev)','em vigor',1],
+  ['Usuários de IA com licença corporativa (% do uso declarado)','a medir','70%','90%'],
+  ['Taxa de resposta da pesquisa de uso de IA','—','≥ 70% (jan)','≥ 70% (jun)'],
+  ['Uso de ferramentas não homologadas com dados do idg','a medir (jan)','—','−30%'],
+  ['Pedidos de homologação respondidos em até 15 dias úteis','—','80%','100%'],
+  ['Incidentes de IA tratados em até 5 dias úteis','—','100%','100%']],
+ ini:[
+  {t:'Norma A2, Regra de Uso e homologação expressa',r:'TI, Compliance e Processos',p:'jan–mar/2027',o:'Revisão da norma para permitir documentos internos nas ferramentas corporativas, mantendo vedados dados sensíveis e ferramentas não homologadas, e um fluxo de homologação com prazo. Referências: LGPD, Recomendação da UNESCO sobre a Ética da IA e boas práticas de gestão de IA.',e:['Nova redação do item 7.3','Anexo I: regra verde, amarelo e vermelho','Anexo II: requisitos da ferramenta corporativa','Homologação com prazo de 15 dias úteis e lista pública de ferramentas','Comunicado interno e cartão de bolso'],g:'Regulariza os casos-semente e destrava a escala'}]},
+{n:2,c:'--c2',nome:'Gestão Aumentada',curto:'Áreas-meio mais rápidas',
+ obj:'Reduzir o tempo das rotinas administrativas com IA e devolver horas às equipes de compras, orçamento, financeiro, Pessoas & Cultura e jurídico.',
+ pq:'As áreas-meio sustentam 489 colaboradores e todos os equipamentos. Cada processo melhorado uma vez pode ser replicado nos demais.',
+ ind:[
+  ['Horas devolvidas por mês, validadas pelos gestores','casos-semente','linha de base','300 h (a calibrar)',1],
+  ['Casos de uso com ganho aferido (acumulado)','3','6','12',1],
+  ['Tempo do ciclo de compras (requisição até contratação)','a medir','linha de base','−10%'],
+  ['Prazo de fechamento mensal de orçamento e financeiro','a medir','linha de base','−10%']],
+ ini:[
+  {t:'Compras inteligentes',r:'Suprimentos e Projetos',p:'fev–mai/2027',o:'Assistentes para rascunhar termos de referência e justificativas, montar mapas comparativos de cotações e conferir a documentação antes de o processo chegar à assinatura da diretoria.',e:['Assistente de TR e justificativa','Mapa comparativo automático','Checklist de pré-assinatura'],g:'Menos idas e vindas e menos recusas no sistema de assinaturas'},
+  {t:'Orçamento e finanças em painéis',r:'Controladoria e Orçamento',p:'mar–jun/2027',o:'Replicar o caso-semente dos painéis dinâmicos, com comentário mensal de realizado × orçado e apoio à conciliação.',e:['Painel por equipamento','Nota mensal de variação','Roteiro de conciliação assistida'],g:'Fechamento mais rápido e leitura mais clara pela diretoria'},
+  {t:'Pessoas & Cultura ágil',r:'Pessoas & Cultura',p:'abr–jun/2027',o:'Organogramas em HTML (caso-semente), descrições de cargo, comunicados e FAQ de benefícios. Seleção de pessoas sempre com decisão humana.',e:['Organogramas atualizáveis','Banco de descrições de cargo','FAQ de benefícios'],g:'Tempo de produção e padronização entre equipamentos'}]},
+{n:3,c:'--c3',nome:'Projetos, Prestação de Contas e Captação',curto:'Relatórios ágeis e informação de impacto',
+ obj:'Tornar a prestação de contas mais ágil e o relacionamento com patrocinadores mais rico em informações de impacto.',
+ pq:'A prestação de contas do idg é reconhecida pela qualidade. A IA deve dar mais agilidade à equipe e ajudar a mostrar aos patrocinadores o impacto do idg na vida das pessoas e no território, apoiando a frente de SROI (retorno social do investimento) da Diretoria de Negócios. O Ciclo 1 testa a IA em um contrato e monta o primeiro mapa de impacto.',
+ ind:[
+  ['Tempo de elaboração dos relatórios de prestação de contas','a medir','linha de base','−10% no piloto',1],
+  ['Relatórios do piloto entregues sem pendência do contratante','a medir','—','100%'],
+  ['Mapa de impacto (SROI) de um equipamento elaborado com apoio de IA','0','método alinhado','1',1]],
+ ini:[
+  {t:'Assistente de prestação de contas (piloto)',r:'Projetos, Processos e Performance',p:'jan–jun/2027',o:'Primeiro, medir quanto tempo leva hoje cada tipo de relatório e quais pendências os contratantes mais apontam (jan–mar). Depois, em um contrato piloto, a IA confere a execução contra o plano de trabalho e as metas pactuadas, aponta lacunas antes do envio e monta o rascunho do relatório (abr–jun).',e:['Linha de base de tempo e pendências','Rascunho assistido do relatório do contrato piloto','Comparação de tempo antes e depois'],g:'Relatórios mais rápidos, sem perder a qualidade que é marca do idg'},
+  {t:'SROI com apoio de IA',r:'Diretoria de Negócios, com apoio de TI e Performance',p:'mar–jun/2027',o:'Apoiar a frente de SROI (retorno social do investimento) da Diretoria de Negócios. A IA ajuda a ler entrevistas, pesquisas e depoimentos dos públicos, montar o mapa de impacto (atividades, resultados e mudanças), levantar valores de referência e simular premissas. A escolha de valores e premissas é sempre humana e transparente. O equipamento piloto será definido com a Diretoria de Negócios.',e:['Mapa de impacto de um equipamento piloto','Valores de referência levantados','Proposta de SROI completo para o Ciclo 2'],g:'Informação de impacto confiável para patrocinadores'}]},
+{n:4,c:'--c4',nome:'Experiência, Conteúdo e Acesso',curto:'IA a serviço do público',
+ obj:'Usar IA para ampliar acesso, acessibilidade e encantamento nos equipamentos, sempre com curadoria humana e transparência.',
+ pq:'São 1,9 milhão de visitantes por ano e a Iris+ já levou o idg à UNESCO. No Ciclo 1, o eixo sai em busca de soluções: um radar olha museus, universidades e empresas, uma prova de conceito chega ao público e a revisão de junho recebe propostas de piloto prontas.',
+ ind:[
+  ['Prova de conceito de acessibilidade entregue ao público','—','exposição escolhida','1 exposição',1],
+  ['Soluções de IA ao público com ficha de transparência','0 de 2','—','2 de 2'],
+  ['Instituições de referência consultadas (museus, universidades, empresas)','0','2','5'],
+  ['Soluções avaliadas com ficha no radar','0','—','5'],
+  ['Propostas de piloto prontas para o Ciclo 2','0','—','2']],
+ ini:[
+  {t:'Iris+ e Ask Mona com governança',r:'Museu do Amanhã (com o Laboratório de Inovação), Museu das Favelas e Compliance',p:'abr–jun/2027',o:'Pré-requisito para ampliar a IA com o público: um protocolo para soluções que conversam com visitantes (aviso ao visitante, dados mínimos, cuidado com crianças e adolescentes, avaliação de vieses), aplicado à Iris+ e ao Ask Mona, com medição de satisfação.',e:['Protocolo de IA voltada ao público','Fichas de transparência das 2 soluções','Medição de satisfação'],g:'Base segura para os próximos pilotos'},
+  {t:'Radar de soluções de IA para o público',r:'Laboratório de Inovação do Museu do Amanhã e Diretoria de Negócios',p:'fev–jun/2027',o:'Começa lendo com IA as pesquisas de satisfação e os comentários de visitantes de dois equipamentos, para saber que problemas do público as soluções devem resolver. Em seguida, uma pessoa de referência, com tempo dedicado, busca soluções em museus nacionais e internacionais, laboratórios de universidades e empresas, avaliando problema resolvido, custo, risco, parceiro e possível patrocinador.',e:['Mapa dos principais problemas do público','15 a 20 casos levantados','Conversas com pelo menos 5 instituições de referência','5 soluções com ficha de avaliação','2 propostas de piloto para a revisão de junho'],g:'O Ciclo 2 começa com soluções avaliadas e, se possível, com patrocínio'},
+  {t:'Prova de conceito: acessibilidade em uma exposição',r:'Equipamento escolhido, educativo e Comunicação',p:'abr–jun/2027',o:'Textos de uma exposição em linguagem simples e em inglês, gerados com IA e revisados pelo educativo e por especialistas. Mede o tempo de produção e a recepção do público.',e:['Textos publicados na exposição','Avaliação com o público','Tempo de produção antes e depois'],g:'Algo visível ao público ainda no Ciclo 1 e evidência para escalar'}]},
+{n:5,c:'--c5',nome:'Pessoas e Cultura de IA',curto:'Todos capacitados e engajados',
+ obj:'Fazer de cada colaborador um usuário competente, crítico e seguro de IA, com uma rede de multiplicadores em todas as áreas.',
+ pq:'Ferramenta sem capacitação vira risco ou desperdício. A norma já torna o treinamento obrigatório. Falta formato, prazo e uma rede que sustente a mudança.',
+ ind:[
+  ['Usuários de IA com trilha básica concluída (norma, item 7.11)','a medir','100%','100% (inclui novos)',1],
+  ['Licenciados que usam IA toda semana','a medir','40%','60%'],
+  ['Multiplicadores de IA ativos','0','20','20']],
+ ini:[
+  {t:'Trilhas por perfil',r:'Pessoas & Cultura e TI',p:'jan–jun/2027',o:'Trilha básica de 1 hora obrigatória antes da licença (jan–mar), incluída também na integração de novos colaboradores, e trilhas por área (abr–jun). Cobre uso seguro, ética, vieses, alucinações, engenharia social e boas práticas do dia a dia, como atas e encaminhamentos de reuniões.',e:['Trilha básica','Módulo de IA na integração de novos colaboradores','Trilhas por área'],g:'Uso seguro e mais produtivo desde a entrada'},
+  {t:'Rede de Multiplicadores de IA',r:'Comitê de IA',p:'jan–jun/2027',o:'Um multiplicador por área-meio e por equipamento, com 10% do tempo dedicado. Eles apoiam os colegas, trazem casos de uso, apresentam na Demo do Mês e mantêm a biblioteca de assistentes (Projetos do Claude e Gems do Gemini) para reuso entre os equipamentos.',e:['Indicação pelas diretorias','Encontro quinzenal da rede','Biblioteca de assistentes na intranet'],g:'Adoção sustentada e ganho multiplicado entre equipamentos'}]},
+{n:6,c:'--c6',nome:'Dados, Plataforma e Integração',curto:'Ferramentas e dados certos',
+ obj:'Prover ferramentas corporativas, dados organizados, integrações e medição para que a IA trabalhe com a informação certa.',
+ pq:'A qualidade da resposta depende da qualidade da informação e das ferramentas. Com o Protheus entrando em 4 de janeiro de 2027, a IA integrada ao ERP é a grande oportunidade de agilidade do semestre.',
+ ind:[
+  ['Painel de Ganhos atualizado mensalmente','—','no ar (fev)','5 atualizações',1],
+  ['Demanda de licenças corporativas atendida','a medir','80%','100%'],
+  ['Áreas usando IA dentro do Protheus','0','1 área','2 áreas']],
+ ini:[
+  {t:'Licenças e portfólio de ferramentas',r:'TI',p:'jan/2027',o:'Claude e Gemini corporativos para quem precisa, com plano, termos e configurações conferidos contra o Anexo II da norma.',e:['Inventário de licenças','Custo por usuário'],g:'Acesso oficial para todos que usam IA'},
+  {t:'Painel de Ganhos e Uso',r:'Performance e Processos',p:'fev/2027',o:'Painel único com casos de uso, horas devolvidas, adoção, capacitação e incidentes, atualizado mensalmente. É a fonte dos indicadores estratégicos e da revisão de junho.',e:['Formulário da ficha de caso','Painel publicado ao Comex'],g:'Transparência do resultado do plano'},
+  {t:'IA integrada ao Protheus',r:'Controladoria e TI, com o grupo de transição do ERP',p:'dez/2026–jun/2027 (solução em janeiro)',o:'Ter, já em janeiro, a IA acoplada ao Protheus para consultas, relatórios e operações do dia a dia em linguagem natural. Estão em avaliação a Echo IA, com piloto em andamento, e a solução de IA da própria TOTVS. A implantação do ERP segue com seu grupo próprio; aqui entra só a camada de IA. O contrato inclui as cláusulas-padrão de IA (proteção de dados, não uso dos dados do idg para treinar modelos, sigilo e devolução de dados), que viram modelo para outros fornecedores.',e:['Avaliação comparativa: Echo IA e solução da TOTVS','Solução escolhida e contratada em janeiro, com as cláusulas de IA','Uso em uma área a partir de fevereiro e ampliação até junho'],g:'Mais agilidade na interação com o ERP desde a entrada do Protheus'}]}
+];
+const NEXT=[
+ [2,'Contratos e jurídico','Resumo de contratos, checklist de cláusulas e banco de minutas.'],
+ [2,'"Pergunte às normas"','Assistente que responde dúvidas com base nas normas e POPs do idg, citando a fonte.'],
+ [2,'Replicar os casos nos equipamentos','Levar compras, orçamento e P&C que deram certo a todos os equipamentos.'],
+ [3,'SROI completo com apoio de IA','Continuação da iniciativa 3.2: SROI completo do equipamento piloto e extensão a outros equipamentos, com a Diretoria de Negócios.'],
+ [3,'Relatório de impacto do patrocinador','Relatórios personalizados para cada patrocinador, com visitação, satisfação, mídia e os resultados do SROI.'],
+ [3,'Fábrica de propostas','Banco de conteúdo institucional e assistente para editais e leis de incentivo, com versões EN/ES.'],
+ [3,'Radar de oportunidades','Monitoramento de editais nacionais e internacionais com triagem por aderência.'],
+ [3,'Fundo da Mata Atlântica em dia','Acompanhamento físico-financeiro dos projetos com alertas e relatórios assistidos.'],
+ [4,'Novas experiências de IA para o público','A partir do Museu do Amanhã, ir além da Iris+ com experiências interativas que encantam o público, como anfitriões e robôs que recebem os visitantes, seguindo o protocolo de IA voltada ao público.'],
+ [4,'Acessibilidade aumentada','Escalar a prova de conceito do Ciclo 1: legendas, audiodescrição, linguagem simples e traduções, com revisão humana.'],
+ [4,'Acervos vivos','Catalogação assistida e busca inteligente nos acervos digitais.'],
+ [4,'Educativo personalizado','Roteiros de mediação adaptados por faixa etária e escola.'],
+ [4,'IA na formação cultural (CULTSP PRO)','Trilha "IA para profissionais da cultura" na oferta do programa.'],
+ [5,'Maratona idg+IA','Um dia com equipes mistas resolvendo problemas reais das áreas.'],
+ [6,'Base de conhecimento institucional','Repositório único de normas, modelos e dados de referência, pronto para os assistentes.'],
+ [6,'Agentes e automações','Fluxos ponta a ponta conectados a Drive, e-mail e ERP, com aprovação humana.'],
+ [1,'Gestão de IA alinhada à ISO/IEC 42001','Avaliar a norma internacional como referência para o sistema de gestão de IA.']
+];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+{const bg=document.createElement('div');bg.id='flipBg';bg.hidden=true;const pop=document.createElement('div');pop.id='flipPop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');document.body.append(bg,pop);
+ let cur=null,busy=false;const D=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const place=(r)=>{pop.style.left=r.left+'px';pop.style.top=r.top+'px';pop.style.width=r.width+'px';pop.style.height=r.height+'px'};
+ function open(card){if(cur||busy)return;cur=card;busy=true;card.classList.add('turning');card.setAttribute('aria-expanded','true');
+  setTimeout(()=>{const r=card.getBoundingClientRect();pop.innerHTML='<button class="x" type="button" aria-label="Fechar">×</button><div class="in">'+card.querySelector('.fb').innerHTML+'</div>';
+   const W=Math.min(620,window.innerWidth*0.9);pop.style.transition='none';pop.classList.remove('pre');pop.style.left='-9999px';pop.style.top='0';pop.style.width=W+'px';pop.style.height='auto';pop.hidden=false;
+   const H=Math.min(pop.offsetHeight,window.innerHeight*0.86);pop.classList.add('pre');place(r);void pop.offsetWidth;pop.style.transition='';bg.hidden=false;
+   requestAnimationFrame(()=>{bg.classList.add('on');pop.classList.remove('pre');place({left:(window.innerWidth-W)/2,top:(window.innerHeight-H)/2,width:W,height:H});
+    setTimeout(()=>{pop.style.overflow='auto';busy=false;try{pop.querySelector('.x').focus({preventScroll:true})}catch(e){}},D?0:460)})},D?0:200)}
+ function close(){if(!cur||busy)return;busy=true;const card=cur;pop.style.overflow='hidden';pop.scrollTop=0;const r=card.getBoundingClientRect();pop.classList.add('pre');place(r);bg.classList.remove('on');
+  setTimeout(()=>{pop.hidden=true;bg.hidden=true;card.classList.remove('turning');card.setAttribute('aria-expanded','false');try{card.focus({preventScroll:true})}catch(e){}cur=null;busy=false},D?0:450)}
+ document.querySelectorAll('.flip').forEach(f=>{f.setAttribute('aria-expanded','false');f.addEventListener('click',()=>open(f));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();open(f)}})});
+ bg.addEventListener('click',close);pop.addEventListener('click',close);
+ window.addEventListener('keydown',e=>{if(!cur)return;if(['Escape','Enter',' ','ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(['Escape','Enter',' '].includes(e.key))close()}},true);
+ window.addEventListener('resize',()=>{if(cur&&!busy){const W=Math.min(620,window.innerWidth*0.9);pop.style.transition='none';pop.style.width=W+'px';pop.style.left=(window.innerWidth-W)/2+'px';void pop.offsetWidth;pop.style.transition=''}});}
+document.getElementById('mapEix').innerHTML=E.map(x=>`<a href="#eixo-${x.n}" style="--c:var(${x.c})"><small>Eixo ${x.n}</small><b>${esc(x.nome)}</b><span>${esc(x.obj)}</span></a>`).join('');
+
+document.getElementById('eixosList').innerHTML=E.map(x=>`
+<section class="eixo${x.n%2?'':' alt'}" id="eixo-${x.n}" style="--c:var(${x.c})"><div class="wrap">
+  <div class="ehead"><div class="enum" aria-hidden="true">${x.n}</div><div>
+    <small>Eixo ${x.n} · ${esc(x.curto)}</small><h2>${esc(x.nome)}</h2>
+    <p class="obj">${esc(x.obj)}</p><p class="mute">${esc(x.pq)}</p></div></div>
+  <div class="ebody">
+    <div><p class="sub">Indicadores e metas</p>
+      <div class="scroll"><table class="stack ind"><thead><tr><th>Indicador</th><th>Base</th><th>Mar/2027</th><th>Jun/2027</th></tr></thead><tbody>
+      ${[...x.ind].sort((a,c)=>(c[4]||0)-(a[4]||0)).map(r=>`<tr class="${r[4]?'st':'sec'}"><td>${r[4]?'<span class="star">★ Estratégico</span>':''}${esc(r[0])}</td><td class="b">${esc(r[1])}</td><td>${esc(r[2])}</td><td class="m">${esc(r[3])}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div><p class="sub">Iniciativas (${x.ini.length})</p>
+      ${x.ini.map((i,k)=>`<details class="ini" id="ini-${x.n}-${k+1}"><summary><div><b>${x.n}.${k+1} ${esc(i.t)}</b><span>${esc(i.r)} · ${esc(i.p)}</span></div></summary>
+        <div class="ibody"><p>${esc(i.o)}</p><b>Entregas</b><ul>${i.e.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>
+        <div class="meta"><span><b>Responsável:</b> ${esc(i.r)}</span><span><b>Prazo:</b> ${esc(i.p)}</span><span><b>Ganho esperado:</b> ${esc(i.g)}</span></div></div></details>`).join('')}
+    </div>
+  </div>
+</div></section>`).join('');
+
+document.getElementById('nInd').textContent=E.reduce((a,x)=>a+x.ind.filter(r=>r[4]).length,0);
+document.getElementById('nIni').textContent=E.reduce((a,x)=>a+x.ini.length,0);
+
+const cols=['Jan','Fev','Mar','Abr','Mai','Jun · revisão'];
+const G=[
+ [1,[['Norma A2 e homologação expressa',1,3]]],
+ [2,[['Compras inteligentes',2,5],['Orçamento e finanças',3,6],['P&C ágil',4,6]]],
+ [3,[['Linha de base',1,3],['Piloto de prestação de contas',4,6],['SROI com apoio de IA',3,6]]],
+ [4,[['Radar: escuta',2,3],['Radar: soluções',3,6],['Prova de conceito',4,6],['Iris+ e Ask Mona',4,6]]],
+ [5,[['Trilha básica',1,3],['Trilhas por área',4,6],['Rede de Multiplicadores e Demo do Mês',1,6,1]]],
+ [6,[['Licenças',1,1],['Painel de Ganhos',2,2],['IA no Protheus: solução',1,1],['IA no Protheus: uso e ampliação',2,6]]]
+];
+let g=`<div class="hd"></div>`+cols.map((c,i)=>`<div class="hd${i===5?' y':''}">${c}</div>`).join('');
+let row=2;
+G.forEach(([n,bars])=>{const x=E[n-1];const span=bars.length;
+  g+=`<div class="lane" style="--c:var(${x.c});grid-row:${row}/span ${span}"><i></i>${esc(x.nome)}</div>`;
+  for(let k=0;k<span;k++)for(let c=2;c<=7;c++)g+=`<div class="cell" style="grid-row:${row+k};grid-column:${c}"></div>`;
+  bars.forEach((b,k)=>{g+=`<div class="bar${b[3]?' soft':''}" style="--c:var(${x.c});grid-row:${row+k};grid-column:${b[1]+1}/${b[2]+2}">${esc(b[0])}</div>`});
+  row+=span;});
+document.getElementById('gantt').innerHTML=g;
+document.getElementById('nextList').innerHTML=NEXT.map(([n,t,d])=>`<div style="--c:var(${E[n-1].c})"><small>Eixo ${n} · ${esc(E[n-1].nome)}</small><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+
+const F='<b class="full">●</b>',H='<b class="half">◐</b>',N='<b class="none">○</b>';
+const mx=[['POP / procedimento prático',F,F,N,F,N],['Mapear o uso em todo o idg',F,F,F,H,H],['Homologação de ferramentas',H,N,F,F,F],['LGPD e proteção de dados',H,H,F,F,H],['Capacitação',N,H,F,F,F],['Casos de uso e produtividade',N,N,F,H,F],['Metas com número',N,H,F,F,F],['Prazos definidos',N,N,F,H,F],['Medir ganho com linha de base',N,N,H,N,F],['IA voltada ao público (Iris+, Ask Mona)',N,H,N,F,N]];
+document.getElementById('mx').innerHTML=mx.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+
+const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}),cur=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const v=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+function calc(){const h=v('c1')*v('c2')*v('c4');document.getElementById('o1').textContent=nf.format(h)+' h';document.getElementById('o2').textContent=nf1.format(h/1760);document.getElementById('o3').textContent=cur.format(h*v('c3'))}
+document.getElementById('cf').addEventListener('input',calc);calc();
+
+const svg=document.getElementById('mosaic');
+const pal=['#19c3e6','#ffd23f','#ff3d9a','#3ee07a','#ff5e57','#8f7dff'];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function drawMosaic(){const W=svg.clientWidth||1200,H=svg.clientHeight||700;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);seed=7;
+  const s=Math.max(54,Math.round(W/22));let out='';
+  for(let y=0;y<H+s;y+=s)for(let x=0;x<W+s;x+=s){
+    const fx=x/W;const a=Math.max(0,Math.min(1,(fx-.32)*1.6));if(a<=0.02)continue;
+    const c1=pal[Math.floor(rnd()*6)],c2=pal[Math.floor(rnd()*6)],o1=(.25+rnd()*.75)*a,o2=(.15+rnd()*.7)*a;
+    if(rnd()>.5){out+=`<path d="M${x} ${y}h${s}v${s}z" fill="${c1}" fill-opacity="${o1.toFixed(2)}"/><path d="M${x} ${y}v${s}h${s}z" fill="${c2}" fill-opacity="${o2.toFixed(2)}"/>`}
+    else{out+=`<path d="M${x} ${y}h${s}L${x} ${y+s}z" fill="${c1}" fill-opacity="${o1.toFixed(2)}"/><path d="M${x+s} ${y}v${s}h${-s}z" fill="${c2}" fill-opacity="${o2.toFixed(2)}"/>`}
+  }svg.innerHTML=out}
+let mw=0,mh=0,mraf=0;
+try{const ro=new ResizeObserver(()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W===mw&&H===mh)return;mw=W;mh=H;cancelAnimationFrame(mraf);mraf=requestAnimationFrame(drawMosaic)});ro.observe(svg)}catch(e){drawMosaic()}
+
+const main=document.getElementById('plano'),ax=document.getElementById('anexos');
+const CON={contrib:false,y:null,item:null};
+function jump(y){const r=document.documentElement,o=r.style.scrollBehavior;r.style.scrollBehavior='auto';try{window.scrollTo(0,y)}catch(e){}r.style.scrollBehavior=o}
+function route(){const h=location.hash.slice(1);const an=h.startsWith('anexo');main.hidden=an;ax.hidden=!an;
+  const bc=document.getElementById('backC');
+  if(an){const t=h==='anexo-norma'?'B':h==='anexo-contrib'?'C':'A';
+    ['A','B','C'].forEach(k=>{document.getElementById('panel'+k).hidden=k!==t;document.getElementById('tab'+k).setAttribute('aria-current',k===t?'page':'false')});
+    bc.hidden=true;if(t==='C'&&CON.y!==null){const y=CON.y,it=CON.item;CON.y=null;CON.item=null;CON.contrib=false;requestAnimationFrame(()=>{jump(y);if(it){it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash')}})}else{if(t==='C')CON.contrib=false;jump(0)}}
+  else{bc.hidden=!CON.contrib;if(h){const el=document.getElementById(h);if(el){if(el.tagName==='DETAILS'){el.open=true;el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}requestAnimationFrame(()=>{try{el.scrollIntoView({block:el.tagName==='DETAILS'?'center':'start'})}catch(e){el.scrollIntoView()}})}}}}
+
+const C=[
+{who:'Luiz Fernando Moura',area:'Coordenação de Processos',src:'e-mail de 01/12/2026',c:'--c1',
+ gist:'Propôs duas frentes iniciais: um POP prático que complemente a norma e um mecanismo, com apoio de IA, para mapear como os colaboradores usam a tecnologia.',
+ it:[
+  {t:'Construir um POP que complemente a norma e oriente o uso seguro no dia a dia',s:'full',n:'O plano propõe a regra de uso numa página (verde, amarelo, vermelho) junto com a revisão A2 da norma, que cumpre o papel de orientação prática.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2 e Regra de Uso'],['anexo-norma','Anexo B · Regra de uso proposta']]},
+  {t:'Mapear a utilização de IA pelos colaboradores',s:'full',n:'Pesquisa-relâmpago em janeiro e pesquisa semestral como indicador. O Painel de Ganhos registra os casos de uso.',l:[['largada','Primeiros 90 dias · janeiro'],['eixo-1','Eixo 1 · indicador de uso não homologado'],['ini-6-2','Iniciativa 6.2 · Painel de Ganhos e Uso']]},
+  {t:'Usar o mapeamento como base para avaliar e homologar novas ferramentas',s:'full',n:'Homologação expressa com prazo e revisão semestral do portfólio de ferramentas.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2 e homologação'],['ini-6-1','Iniciativa 6.1 · Portfólio de ferramentas']]},
+  {t:'Papel da área de Processos na construção do processo',s:'full',n:'Processos facilita os ciclos mensais e integra o núcleo do Comitê de IA.',l:[['execucao','Execução · governança e ciclos']]}]},
+{who:'Mylenna',area:'Membro do GT',src:'texto enviado ao coordenador',c:'--c3',
+ gist:'Propôs simplificar o levantamento com uma pesquisa curta, consolidar orientações num POP alinhado ao Laboratório de Inovação do MDA e dar mais objetividade à dinâmica do grupo.',
+ it:[
+  {t:'Pesquisa curta (Google Forms ou similar) para levantar o uso de IA',s:'full',n:'Pesquisa-relâmpago de 5 perguntas em uma semana, em janeiro de 2027.',l:[['largada','Primeiros 90 dias · janeiro'],['eixo-1','Eixo 1 · pesquisa semestral']]},
+  {t:'Orientações consolidadas num POP embasado na norma',s:'full',n:'A regra de uso e a revisão A2 consolidam as orientações.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2 e Regra de Uso']]},
+  {t:'Indicadores: aprovação e publicação do POP e comunicado interno',s:'full',n:'Publicação da A2 em fevereiro é marco do Eixo 1, e o comunicado interno é uma das entregas.',l:[['eixo-1','Eixo 1 · indicador de publicação'],['ini-1-1','Entregas da iniciativa 1.1']]},
+  {t:'Indicador: taxa de resposta da pesquisa',s:'full',n:'Incluída como indicador do Eixo 1, com meta de pelo menos 70% em janeiro e em junho.',l:[['eixo-1','Eixo 1 · indicadores']]},
+  {t:'Alinhar o trabalho às iniciativas do Laboratório de Inovação do MDA',s:'full',n:'O Laboratório de Inovação do Museu do Amanhã é parceiro na governança das soluções ao público e lidera o radar de soluções de IA para o público.',l:[['ini-4-1','Iniciativa 4.1 · Iris+ e Ask Mona'],['ini-4-2','Iniciativa 4.2 · Radar de soluções']]},
+  {t:'Documento compartilhado e reuniões periódicas mais objetivas',s:'full',n:'Ciclos mensais com check-in semanal de 30 minutos e Demo do Mês.',l:[['execucao','Execução · ciclo mensal']]}]},
+{who:'Felipe Montenegro',area:'Membro do GT',src:'documento "Propósito para o GT IA no IDG"',c:'--c2',
+ gist:'Propôs um comitê que conduz a adoção de IA para ganhar produtividade, principalmente na prestação de contas, com quatro objetivos, metas de seis meses, governança e cronograma.',
+ it:[
+  {t:'Propósito: adoção de IA para produtividade e qualidade, com foco em prestação de contas',s:'full',n:'Está na missão do plano e no eixo dedicado à prestação de contas.',l:[['identidade','Identidade · missão'],['eixo-3','Eixo 3 · Prestação de contas'],['ini-3-1','Iniciativa 3.1 · Assistente de prestação de contas']]},
+  {t:'Conhecer o uso real, inclusive de ferramentas não homologadas',s:'full',n:'Pesquisa-relâmpago e indicador semestral de uso não homologado.',l:[['largada','Primeiros 90 dias'],['eixo-1','Eixo 1 · indicadores']]},
+  {t:'Dar destino a cada ferramenta não homologada (substituir, homologar ou proibir)',s:'full',n:'Homologação expressa e lista pública de ferramentas homologadas.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2 e homologação']]},
+  {t:'Catálogo de ferramentas por área e treinamento sob medida por perfil',s:'full',n:'Trilhas por perfil e biblioteca de assistentes por processo.',l:[['ini-5-1','Iniciativa 5.1 · Trilhas por perfil'],['ini-5-2','Iniciativa 5.2 · Multiplicadores e biblioteca']]},
+  {t:'Meta de 20% menos tempo na elaboração de relatórios e prestação de contas',s:'part',n:'O Ciclo 1 mede a linha de base e busca −10% no piloto até junho. A meta de 20% fica como referência para a revisão de junho, já com dados reais.',l:[['eixo-3','Eixo 3 · tempo dos relatórios'],['ini-3-1','Iniciativa 3.1 · Linha de base e piloto'],['ciclos','Revisão semestral']]},
+  {t:'Composição ampla com ponto focal por área',s:'full',n:'Rede de Multiplicadores: um por área-meio e por equipamento.',l:[['ini-5-2','Iniciativa 5.2 · Rede de Multiplicadores'],['execucao','Execução · estrutura de governança']]},
+  {t:'Reunião mensal de decisão, relatório à diretoria e diretor patrocinador',s:'full',n:'Comitê de IA permanente, resultado mensal ao Comex, patrocínio do diretor-geral e balanço semestral ao Conselho.',l:[['execucao','Execução · Comitê de IA']]},
+  {t:'Cronograma com diagnóstico, piloto e replicação nas unidades',s:'full',n:'Diagnóstico e pilotos no Ciclo 1. A replicação nos equipamentos está no banco de iniciativas para o Ciclo 2, decidido na revisão de junho.',l:[['roteiro','Roteiro do Ciclo 1'],['proximos','Banco de iniciativas'],['ciclos','Revisão semestral']]}]},
+{who:'Márcia Pimentel Carneiro',area:'Governança e Compliance',src:'e-mail e documento de 03/12/2026',c:'--c5',
+ gist:'Propôs operacionalizar a norma com foco em Compliance, segurança e LGPD, e ampliar o escopo para as soluções de IA já usadas com o público, a partir da pesquisa da Nailanna.',
+ it:[
+  {t:'Procedimento conjunto TI e Compliance, com fluxo de homologação pelo formulário "Avaliação de IA"',s:'full',n:'Revisão A2 da norma e homologação expressa com prazo.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2']]},
+  {t:'Salvaguardas de LGPD, anonimização e revisão humana (art. 20)',s:'full',n:'Regra de uso por cor da informação, princípios do plano e revisão humana na definição de "pronto".',l:[['anexo-norma','Anexo B · Regra de uso'],['identidade','Identidade · princípios'],['execucao','Execução · definição de pronto']]},
+  {t:'Cláusulas contratuais com fornecedores, incluindo vedação de treinar modelos com dados do idg',s:'full',n:'Entram já no Ciclo 1, no contrato da IA do Protheus, e viram modelo para os demais fornecedores de IA, como o Ask Mona.',l:[['ini-6-3','Iniciativa 6.3 · IA no Protheus (cláusulas)']]},
+  {t:'Capacitação contínua: ética, vieses, alucinações e engenharia social',s:'full',n:'Trilhas por perfil com reciclagem anual e indicador de 100% dos usuários capacitados.',l:[['ini-5-1','Iniciativa 5.1 · Trilhas por perfil'],['eixo-5','Eixo 5 · indicadores']]},
+  {t:'Incluir as soluções de IA do negócio (Iris+ e Ask Mona)',s:'full',n:'Protocolo de IA voltada ao público e governança das soluções em uso.',l:[['ini-4-1','Iniciativa 4.1 · Protocolo e Iris+/Ask Mona']]},
+  {t:'Indicadores: avaliação prévia de projetos de IA e incidentes de exposição de dados',s:'full',n:'Avaliação prévia de 100% das soluções ao público. A meta "zero incidentes" virou "100% tratados em até 5 dias úteis", para não desestimular o relato.',l:[['eixo-1','Eixo 1 · indicadores'],['riscos','Riscos e respostas']]},
+  {t:'Diretrizes éticas internacionais (UNESCO e ICOM)',s:'full',n:'A Recomendação da UNESCO sobre a Ética da IA entra como referência da revisão A2. A ISO/IEC 42001 está no banco de iniciativas para os próximos ciclos.',l:[['ini-1-1','Iniciativa 1.1 · Norma A2'],['proximos','Banco de iniciativas']]}]},
+{who:'Luiz Lima',area:'Gerência de TI',src:'one-pager de 03/12/2026',c:'--c6',
+ gist:'Propôs um ciclo ágil de 45 dias: diagnóstico em áreas-piloto, priorização por impacto e esforço, assistentes configurados em Gemini e Claude e oficinas práticas, com metas de tempo e adoção.',
+ it:[
+  {t:'Partir das ferramentas homologadas: Gemini e Claude',s:'full',n:'Base do portfólio corporativo do plano.',l:[['ini-6-1','Iniciativa 6.1 · Portfólio de ferramentas'],['apresentacao','Apresentação']]},
+  {t:'Ciclo ágil com entregas rápidas',s:'full',n:'O plano adota ciclos mensais no estilo Scrum, dentro de um plano semestral. Os 45 dias foram ajustados para janeiro a março, fora das festas de fim de ano.',l:[['execucao','Execução · ciclo mensal'],['largada','Primeiros 90 dias']]},
+  {t:'Priorização por impacto × esforço e prontidão dos dados',s:'full',n:'O backlog é priorizado por ganho × esforço × risco, e a regra de uso é checada em cada caso.',l:[['execucao','Execução · backlog e definição de pronto']]},
+  {t:'Assistentes configurados (Gems e Projetos) por processo',s:'full',n:'Biblioteca de assistentes compartilhada entre os equipamentos e iniciativas de compras, orçamento e P&C no Ciclo 1.',l:[['ini-5-2','Iniciativa 5.2 · Multiplicadores e biblioteca'],['eixo-2','Eixo 2 · Gestão Aumentada']]},
+  {t:'Meta de 30% menos tempo, medido antes e depois da IA',s:'part',n:'O método antes e depois foi adotado integralmente. A meta de 30% será avaliada na revisão de junho com os dados reais; no Ciclo 1 as metas de tempo são de −10%.',l:[['medicao','Medição'],['eixo-2','Eixo 2 · indicadores']]},
+  {t:'Adoção: 75% das equipes usando os assistentes toda semana',s:'part',n:'Indicador de uso semanal com meta de 60% até junho. Os 75% ficam como referência para a revisão, com os dados do primeiro semestre.',l:[['eixo-5','Eixo 5 · uso semanal'],['ciclos','Revisão semestral']]},
+  {t:'Oficinas práticas e fluxo contínuo pelo formulário "Avaliação de IA"',s:'full',n:'Trilhas por área e homologação expressa.',l:[['ini-5-1','Iniciativa 5.1 · Trilhas'],['ini-1-1','Iniciativa 1.1 · Norma A2 e homologação']]}]}
+];
+{const all=C.flatMap(p=>p.it),full=all.filter(i=>i.s==='full').length;
+ document.getElementById('cScore').innerHTML=`<div><b>${C.length}</b><span>propostas analisadas</span></div><div><b>${all.length}</b><span>contribuições identificadas</span></div><div><b>${full} de ${all.length}</b><span>contempladas integralmente; as demais em parte, a reavaliar na revisão de junho</span></div>`;
+ document.getElementById('cList').innerHTML=C.map(p=>`<article class="ccard" style="--c:var(${p.c})"><header><span class="who">${esc(p.who)}</span><span class="src">${esc(p.area)} · ${esc(p.src)}</span></header><p class="gist">${esc(p.gist)}</p>
+  ${p.it.map(i=>`<div class="citem"><span class="badge ${i.s}">${i.s==='full'?'Contemplado':'Em parte'}</span><div><p><b>${esc(i.t)}</b></p><p class="note">${esc(i.n)}</p><div class="links">${i.l.map(([h,t])=>`<a href="#${h}" data-c="1">${esc(t)}</a>`).join('')}</div></div></div>`).join('')}</article>`).join('');
+ document.getElementById('cList').addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(a){CON.y=window.scrollY;CON.item=a.closest('.citem');if(!a.getAttribute('href').startsWith('#anexo'))CON.contrib=true}});
+ document.getElementById('backC').addEventListener('click',()=>{try{location.hash='anexo-contrib'}catch(e){route()}});}
+window.addEventListener('hashchange',route);route();
+const SL=['inicio','apresentacao','contexto:1','contexto:2','diagnostico','identidade','mapa','ciclos','sintese','eixos','eixo-1','eixo-2','eixo-3','eixo-4','eixo-5','eixo-6','roteiro','proximos','execucao','medicao:1','medicao:2','riscos','largada'];
+let si=0,pon=false;
+const slides=()=>SL.map(k=>document.getElementById(k.split(':')[0])).filter(Boolean);
+const allSecs=()=>[...document.querySelectorAll('main>section,main>footer,#eixosList>section')];
+function fit(el){if(!el)return;const inner=el.querySelector(':scope>.wrap,:scope>.in');if(!inner)return;inner.style.zoom='';
+  const avail=window.innerHeight-70;const h=el.scrollHeight;let z=Math.min(1.15,avail/h);z=Math.max(.55,z);
+  if(window.innerWidth<700)z=1;inner.style.zoom=z.toFixed(3);el.scrollTop=0}
+function show(i){const s=slides();si=Math.max(0,Math.min(s.length-1,i));
+  allSecs().forEach(x=>{x.classList.add('slide-off');x.classList.remove('slide-on')});
+  const el=s[si];const part=SL[si].split(':')[1];document.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('part-off',!!part&&p.closest('section')===el&&p.dataset.part!==part));el.classList.remove('slide-off');el.classList.add('slide-on');fit(el);
+  document.getElementById('pCnt').textContent=(si+1)+' / '+s.length;
+  const h=[...el.querySelectorAll('h1,h2,h3')].find(x=>!x.closest('.part-off'));document.getElementById('pTtl').textContent=h?h.textContent:'';
+  document.getElementById('pprog').style.width=((si+1)/s.length*100)+'%';
+  document.getElementById('pPrev').disabled=si===0;document.getElementById('pNext').disabled=si===s.length-1}
+function start(){if(location.hash.startsWith('#anexo')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  main.hidden=false;ax.hidden=true;pon=true;document.body.classList.add('present');show(0);
+  try{const p=document.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function stop(){pon=false;document.body.classList.remove('present');
+  document.querySelectorAll('.part-off').forEach(p=>p.classList.remove('part-off'));allSecs().forEach(x=>{x.classList.remove('slide-off','slide-on');const i=x.querySelector(':scope>.wrap,:scope>.in');if(i)i.style.zoom=''});
+  const el=slides()[si];try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+document.getElementById('presGo').addEventListener('click',start);
+document.getElementById('pExit').addEventListener('click',stop);
+document.getElementById('pPrev').addEventListener('click',()=>show(si-1));
+document.getElementById('pNext').addEventListener('click',()=>show(si+1));
+document.getElementById('pFull').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else{const p=document.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}}catch(e){}});
+document.addEventListener('keydown',e=>{if(!pon)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey)){e.preventDefault();show(si+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();show(si-1)}
+  else if(e.key==='Home'){e.preventDefault();show(0)}else if(e.key==='End'){e.preventDefault();show(SL.length-1)}
+  else if(e.key==='Escape'){stop()}});
+let tx=null;document.addEventListener('touchstart',e=>{if(pon)tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(!pon||tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)show(si+(d<0?1:-1));tx=null},{passive:true});
+window.addEventListener('resize',()=>{if(pon)fit(slides()[si])});
+window.addEventListener('hashchange',()=>{if(!pon)return;const h=location.hash.slice(1);if(!h)return;if(h.startsWith('anexo')){stop();return}const el=document.getElementById(h);if(!el)return;const s=slides();const k=s.findIndex(x=>x===el||x.contains(el));if(k<0)return;main.hidden=false;ax.hidden=true;show(k);if(el.tagName==='DETAILS'){el.open=true;fit(s[k]);try{el.scrollIntoView({block:'center'})}catch(e){}}});
+document.addEventListener('toggle',()=>{if(pon)fit(slides()[si])},true);
+
+}
+</script>
+</body>
+</html>
